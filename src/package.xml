@@ -1,0 +1,1632 @@
+<MudletPackage version="1.001">
+  <TriggerPackage>
+    <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+      <name>Icesus Damage Feedback</name>
+      <script />
+      <triggerType>0</triggerType>
+      <conditonLineDelta>0</conditonLineDelta>
+      <mStayOpen>0</mStayOpen>
+      <mCommand />
+      <packageName />
+      <mFgColor>#ff0000</mFgColor>
+      <mBgColor>#ffff00</mBgColor>
+      <mSoundFile />
+      <colorTriggerFgColor>#000000</colorTriggerFgColor>
+      <colorTriggerBgColor>#000000</colorTriggerBgColor>
+      <regexCodeList />
+      <regexCodePropertyList />
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - moans</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 250-300]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) moans in anguish\.\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - writhes</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 301-449]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) writhes in agony\.\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - cries</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 450-749]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) cries out in pain!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - screams</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 750-1149]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) screams in pain!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - thrashes</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 1150-1649]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) thrashes wildly in agony!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - HOWLS</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 1650-2249]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) HOWLS in (?:excruiating|excruciating) pain!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - TORMENT</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 2250-2949]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) opens (?:his|her|its|their) mouth in TORMENT but no sound comes out!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - SPASMS</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 2950-4999]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) SPASMS uncontrollably in EXCRUCIATING pain!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Icesus Damage - SCREAM</name>
+        <script>cecho(" &lt;olive_drab&gt;[Damage estimate: 5000-9999]&lt;reset&gt;")</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^(.+) lets out a primal SCREAM out of sheer SUFFERING!\s*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+    </TriggerGroup>
+    <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+      <name>Party Info</name>
+      <script />
+      <triggerType>0</triggerType>
+      <conditonLineDelta>0</conditonLineDelta>
+      <mStayOpen>0</mStayOpen>
+      <mCommand />
+      <packageName />
+      <mFgColor>#ff0000</mFgColor>
+      <mBgColor>#ffff00</mBgColor>
+      <mSoundFile />
+      <colorTriggerFgColor>#000000</colorTriggerFgColor>
+      <colorTriggerBgColor>#000000</colorTriggerBgColor>
+      <regexCodeList />
+      <regexCodePropertyList />
+      <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Party Info</name>
+        <script />
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList />
+        <regexCodePropertyList />
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party vitals gag</name>
+          <script>-- Gag the party-channel vitals line and route it to the grid.
+-- matches[2]=name  matches[3]=HP:[..]..EP payload.  Buff 'reports' lines
+-- are NOT matched, so they stay in main.
+if partyinfo and partyinfo.onVitalsLine then
+  partyinfo.onVitalsLine(matches[2], matches[3])
+end
+deleteLine()</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^\s*&lt;party&gt;:?\s+(\w+)\s+&gt;&gt;\s+(HP:\[.*)$</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party reports gag</name>
+          <script>-- Gag the party-channel buff 'reports' lines (spell announcements).
+deleteLine()</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^\s*&lt;party&gt;:?\s+\w+\s+reports\s+'</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party position</name>
+          <script>if partyinfo and partyinfo.onPosition then
+  partyinfo.onPosition(matches[2], matches[3], matches[4])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^(\w+) (?:steps|moves) to (?:position )?(\d),(\d)(?! and \w+ moves to \d,\d)</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party position swap</name>
+          <script>-- Dual-swap line: "Name moves to R,C and Name moves to R,C"
+if partyinfo and partyinfo.onPosition then
+  partyinfo.onPosition(matches[2], matches[3], matches[4])
+  partyinfo.onPosition(matches[5], matches[6], matches[7])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^(\w+) moves to (\d),(\d) and (\w+) moves to (\d),(\d)</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party guided</name>
+          <script>if partyinfo and partyinfo.onPosition then
+  partyinfo.onPosition(matches[2], matches[3], matches[4])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^\w+ guides (\w+) to position (\d),(\d)</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party ps row</name>
+          <script>if partyinfo and partyinfo.onStatusRow then
+  partyinfo.onStatusRow(matches[2], matches[3], matches[4],
+    matches[5], matches[6], matches[7], matches[8], matches[9])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^\|\s+(\w+)\s+(\d),(\d)\s+(Fol|Lea)\s+(\w)\s+Hp:\s*(\d+)%\s+Sp:\s*(\d+)%\s+Ep:\s*(\d+)%</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party ps name</name>
+          <script>if partyinfo and partyinfo.onPartyName then
+  partyinfo.onPartyName(matches[2])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^\|\s+Partyname:\s+(\S+)</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party member left</name>
+          <script>if partyinfo and partyinfo.onLeft then
+  partyinfo.onLeft(matches[2])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^(\w+) has left the party\.</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party unform</name>
+          <script>if partyinfo and partyinfo.onUnform then
+  partyinfo.onUnform(matches[2])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^(\w+) stops following the leader\.</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+        <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>leave events (hide panel)</name>
+          <script />
+          <triggerType>0</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList />
+          <regexCodePropertyList />
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>self leave</name>
+            <script>-- YOU are no longer in a party -&gt; hide the whole panel.
+if partyinfo and partyinfo.onSelfLeave then
+  partyinfo.onSelfLeave()
+end</script>
+            <triggerType>1</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^You leave the party\.</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>self kicked</name>
+            <script>-- YOU are no longer in a party -&gt; hide the whole panel.
+if partyinfo and partyinfo.onSelfLeave then
+  partyinfo.onSelfLeave()
+end</script>
+            <triggerType>1</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^You have been kicked out from party\.</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>party disbanded</name>
+            <script>-- YOU are no longer in a party -&gt; hide the whole panel.
+if partyinfo and partyinfo.onSelfLeave then
+  partyinfo.onSelfLeave()
+end</script>
+            <triggerType>1</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^The party has been disbanded\.</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+        </TriggerGroup>
+        <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>party formed</name>
+          <script>-- You created a party — show the panel and set the name.
+if partyinfo and partyinfo.onPartyName then
+  partyinfo.onPartyName(matches[2])
+end</script>
+          <triggerType>1</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList>
+            <string>^You form a party called (\S+)\.</string>
+          </regexCodeList>
+          <regexCodePropertyList>
+            <integer>1</integer>
+          </regexCodePropertyList>
+        </Trigger>
+      </TriggerGroup>
+    </TriggerGroup>
+    <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+      <name>skill-loop</name>
+      <script />
+      <triggerType>0</triggerType>
+      <conditonLineDelta>0</conditonLineDelta>
+      <mStayOpen>0</mStayOpen>
+      <mCommand />
+      <packageName />
+      <mFgColor>#ff0000</mFgColor>
+      <mBgColor>#ffff00</mBgColor>
+      <mSoundFile />
+      <colorTriggerFgColor>#000000</colorTriggerFgColor>
+      <colorTriggerBgColor>#000000</colorTriggerBgColor>
+      <regexCodeList />
+      <regexCodePropertyList />
+      <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>skill-loop</name>
+        <script />
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList />
+        <regexCodePropertyList />
+        <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+          <name>skill-loop</name>
+          <script />
+          <triggerType>0</triggerType>
+          <conditonLineDelta>0</conditonLineDelta>
+          <mStayOpen>0</mStayOpen>
+          <mCommand />
+          <packageName />
+          <mFgColor>#ff0000</mFgColor>
+          <mBgColor>#ffff00</mBgColor>
+          <mSoundFile />
+          <colorTriggerFgColor>#000000</colorTriggerFgColor>
+          <colorTriggerBgColor>#000000</colorTriggerBgColor>
+          <regexCodeList />
+          <regexCodePropertyList />
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop maneuver slot free</name>
+            <script>-- "You decide to try a combat maneuver!" means the skill slot is open.
+-- Fire the next iteration of the loop immediately.
+if not skill_loop or not skill_loop.active then return end
+
+if not skill_loop_in_combat() then
+  skill_loop.active = false
+  skill_loop.paused = false
+  skill_loop_cancel_watch()
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped — left combat.\n")
+  return
+end
+
+if skill_loop.sacrifice then
+  skill_loop_check_hp()
+else
+  skill_loop_send(skill_loop.cmd)
+end</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^You decide to try a combat maneuver!</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop aoo slot free</name>
+            <script>-- Attack-of-opportunity window: fire the loop skill immediately.
+if not skill_loop or not skill_loop.active then return end
+
+if not skill_loop_in_combat() then
+  skill_loop.active = false
+  skill_loop.paused = false
+  skill_loop_cancel_watch()
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped — left combat.\n")
+  return
+end
+
+if skill_loop.sacrifice then
+  skill_loop_check_hp()
+else
+  skill_loop_send(skill_loop.cmd)
+end</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^As your opponent takes a step backwards you gain an ideal moment to do a swift blow of justice\.</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop Impaler returned</name>
+            <script>-- Impaler returned: resend the active skill with the existing combat/HP checks.
+if not skill_loop or not skill_loop.active then return end
+
+if not skill_loop_in_combat() then
+  skill_loop.active = false
+  skill_loop.paused = false
+  skill_loop_cancel_watch()
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped — left combat.\n")
+  return
+end
+
+if skill_loop.sacrifice then
+  skill_loop_check_hp()
+else
+  skill_loop_send(skill_loop.cmd)
+end</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^Five-pointed titanium javelin named 'Impaler' \(dark\) &lt;dim red glow&gt; appears back to you\b</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop fleeing</name>
+            <script>-- Stop on the server's flee acknowledgement, even while still in combat.
+if not skill_loop then return end
+local was_active = skill_loop.active
+skill_loop.fleeing = true
+skill_loop.active = false
+skill_loop.paused = false
+skill_loop_cancel_watch()
+if was_active then
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped — fleeing. Use loop to resume when ready.\n")
+end</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^You try to find a good spot to flee from battle to .+\.$</string>
+              <string>^You have to break the concentration on your skill while fleeing from battle!$</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop battle over</name>
+            <script>-- Combat ended — stop the loop and cancel any queued skill usage.
+if skill_loop and skill_loop.active then
+  skill_loop.active = false
+  skill_loop.paused = false
+  skill_loop_cancel_watch()
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped — Battle Over.\n")
+end
+send("stop", false)</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^Battle Over\.$</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+          <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+            <name>skill-loop auto-start on new attack</name>
+            <script>-- "You attack X and get a chance to try to hit first!" fires when you
+-- engage a new foe. Auto-start the loop with the last skill used,
+-- but only if a skill has been set and the loop isn't already running.
+if not skill_loop or not skill_loop.last_cmd or skill_loop.last_cmd == "" then
+  return
+end
+if skill_loop.active or skill_loop.fleeing then return end
+
+skill_loop.active    = true
+skill_loop.paused    = false
+skill_loop.sacrifice = false
+skill_loop.cmd       = skill_loop.last_cmd
+
+skill_loop_cancel_watch()
+cecho("\n&lt;cyan&gt;[LOOP]&lt;reset&gt; Auto-starting: &lt;white&gt;" .. skill_loop.cmd .. "&lt;reset&gt;\n")
+skill_loop_send(skill_loop.cmd)</script>
+            <triggerType>0</triggerType>
+            <conditonLineDelta>0</conditonLineDelta>
+            <mStayOpen>0</mStayOpen>
+            <mCommand />
+            <packageName />
+            <mFgColor>#ff0000</mFgColor>
+            <mBgColor>#ffff00</mBgColor>
+            <mSoundFile />
+            <colorTriggerFgColor>#000000</colorTriggerFgColor>
+            <colorTriggerBgColor>#000000</colorTriggerBgColor>
+            <regexCodeList>
+              <string>^You attack .+ and get a chan(?:ce|ge) to try to hit first!</string>
+            </regexCodeList>
+            <regexCodePropertyList>
+              <integer>1</integer>
+            </regexCodePropertyList>
+          </Trigger>
+        </TriggerGroup>
+      </TriggerGroup>
+    </TriggerGroup>
+    <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+      <name>Mastery Changes</name>
+      <script />
+      <triggerType>0</triggerType>
+      <conditonLineDelta>0</conditonLineDelta>
+      <mStayOpen>0</mStayOpen>
+      <mCommand />
+      <packageName />
+      <mFgColor>#ff0000</mFgColor>
+      <mBgColor>#ffff00</mBgColor>
+      <mSoundFile />
+      <colorTriggerFgColor>#000000</colorTriggerFgColor>
+      <colorTriggerBgColor>#000000</colorTriggerBgColor>
+      <regexCodeList />
+      <regexCodePropertyList />
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Mastery Changes - table reader</name>
+        <script>masteryChanges.read(line)</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^.*$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+    </TriggerGroup>
+    <TriggerGroup isActive="yes" isFolder="yes" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+      <name>Icesus Scion Invokes</name>
+      <script />
+      <triggerType>0</triggerType>
+      <conditonLineDelta>0</conditonLineDelta>
+      <mStayOpen>0</mStayOpen>
+      <mCommand />
+      <packageName />
+      <mFgColor>#ff0000</mFgColor>
+      <mBgColor>#ffff00</mBgColor>
+      <mSoundFile />
+      <colorTriggerFgColor>#000000</colorTriggerFgColor>
+      <colorTriggerBgColor>#000000</colorTriggerBgColor>
+      <regexCodeList />
+      <regexCodePropertyList />
+      <Trigger isActive="yes" isFolder="no" isTempTrigger="no" isMultiline="no" isPerlSlashGOption="no" isColorizerTrigger="no" isFilterTrigger="no" isSoundTrigger="no" isColorTrigger="no" isColorTriggerFg="no" isColorTriggerBg="no">
+        <name>Scion target alias rejected</name>
+        <script>if scion_invokes then scion_invokes.responseLine(matches[1]) end</script>
+        <triggerType>0</triggerType>
+        <conditonLineDelta>0</conditonLineDelta>
+        <mStayOpen>0</mStayOpen>
+        <mCommand />
+        <packageName />
+        <mFgColor>#ff0000</mFgColor>
+        <mBgColor>#ffff00</mBgColor>
+        <mSoundFile />
+        <colorTriggerFgColor>#000000</colorTriggerFgColor>
+        <colorTriggerBgColor>#000000</colorTriggerBgColor>
+        <regexCodeList>
+          <string>^You can't see (.+) here[.]$</string>
+        </regexCodeList>
+        <regexCodePropertyList>
+          <integer>1</integer>
+        </regexCodePropertyList>
+      </Trigger>
+    </TriggerGroup>
+  </TriggerPackage>
+  <TimerPackage />
+  <AliasPackage>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Party Info</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <AliasGroup isActive="yes" isFolder="yes">
+        <name>Party Info</name>
+        <script />
+        <command />
+        <packageName />
+        <regex />
+        <Alias isActive="yes" isFolder="no">
+          <name>phelp</name>
+          <script>partyinfo.help()</script>
+          <command />
+          <packageName />
+          <regex>^phelp$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>party clear</name>
+          <script>partyinfo.clear()</script>
+          <command />
+          <packageName />
+          <regex>^party clear$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>party width</name>
+          <script>partyinfo.setWidth(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^party width (\d+)$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>party height</name>
+          <script>partyinfo.setHeight(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^party height (\d+)$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>party display mode</name>
+          <script>partyinfo.setMode(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^party (floating|integrated)$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>party font</name>
+          <script>partyinfo.setFont(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^party font (\d+)$</regex>
+        </Alias>
+      </AliasGroup>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>skill-loop</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <AliasGroup isActive="yes" isFolder="yes">
+        <name>skill-loop</name>
+        <script />
+        <command />
+        <packageName />
+        <regex />
+        <AliasGroup isActive="yes" isFolder="yes">
+          <name>skill-loop</name>
+          <script />
+          <command />
+          <packageName />
+          <regex />
+          <Alias isActive="no" isFolder="no">
+            <name>bj</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use blow of justice" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^bj(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="no" isFolder="no">
+            <name>bjs — blow of justice sacrifice</name>
+            <script>local arg1 = (matches[2] and matches[2] ~= "") and matches[2] or nil
+local arg2 = (matches[3] and matches[3] ~= "") and matches[3] or nil
+
+local target, hppct
+if arg1 then
+  if tonumber(arg1) then
+    hppct = arg1
+  else
+    target = arg1
+    if arg2 and tonumber(arg2) then hppct = arg2 end
+  end
+end
+
+local cmd = "use blow of justice at"
+if target then cmd = cmd .. " " .. target end
+cmd = cmd .. " to sacrifice"
+if hppct then cmd = cmd .. " " .. hppct .. "% of health" end
+
+skill_loop_start(cmd, true)</script>
+            <command />
+            <packageName />
+            <regex>^bjs(?:(?: (\S+))?(?: (\d+))?)?$</regex>
+          </Alias>
+          <Alias isActive="no" isFolder="no">
+            <name>bjj — blow of justice judge</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" " .. matches[2]) or ""
+local cmd = "use blow of justice at" .. target .. " to judge"
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^bjj(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="no" isFolder="no">
+            <name>kick</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" " .. matches[2]) or ""
+local cmd = "kick" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^kick(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>sr — shield rush</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use shield rush" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^sr(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>sp — shield punch</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use shield punch" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^sp(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>loop</name>
+            <script>-- Start looping whatever skill was last used, without changing which skill
+-- is remembered. Optionally override the target: "loop orc" re-targets
+-- the last skill at a new target if the command contains a target slot.
+local override_target = (matches[2] and matches[2] ~= "") and matches[2] or nil
+
+if not skill_loop or not skill_loop.last_cmd or skill_loop.last_cmd == "" then
+  cecho("\n&lt;red&gt;[LOOP]&lt;reset&gt; No skill set yet — use bj / kick / sr / sp first.\n")
+  return
+end
+
+local cmd = skill_loop.last_cmd
+if override_target then
+  -- Replace the existing target in common patterns, or just append " at &lt;target&gt;"
+  -- Strip old " at &lt;word&gt;" suffix and re-append with new target
+  cmd = cmd:gsub("%s+at%s+%S+$", "")
+  cmd = cmd .. " at " .. override_target
+end
+
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^loop(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>loopstop</name>
+            <script>if skill_loop and skill_loop.active then
+  skill_loop.active  = false
+  skill_loop.paused  = false
+  skill_loop_cancel_watch()
+  cecho("\n&lt;orange&gt;[LOOP]&lt;reset&gt; Loop stopped.\n")
+else
+  cecho("\n&lt;grey&gt;[LOOP]&lt;reset&gt; No loop running.\n")
+end</script>
+            <command />
+            <packageName />
+            <regex>^(?:loop|bj)stop$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>ge - gangrenous eviscerate</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use gangrenous eviscerate" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^ge(?: (.+))?$</regex>
+          </Alias>
+          <Alias isActive="yes" isFolder="no">
+            <name>da - dark assault</name>
+            <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use dark assault" .. target
+skill_loop_start(cmd, false)</script>
+            <command />
+            <packageName />
+            <regex>^da(?: (.+))?$</regex>
+          </Alias>
+        </AliasGroup>
+        <Alias isActive="yes" isFolder="no">
+          <name>str — strike</name>
+          <script>local target = (matches[2] and matches[2] ~= "") and (" at " .. matches[2]) or ""
+local cmd = "use strike" .. target
+skill_loop_start(cmd, false)</script>
+          <command />
+          <packageName />
+          <regex>^str(?: (.+))?$</regex>
+        </Alias>
+      </AliasGroup>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Mastery Changes</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <Alias isActive="yes" isFolder="no">
+        <name>masteryreset</name>
+        <script>masteryChanges.reset()</script>
+        <command />
+        <packageName />
+        <regex>^masteryreset$</regex>
+      </Alias>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Icesus Runs</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <Alias isActive="yes" isFolder="no">
+        <name>Icesus run commands</name>
+        <script>icesusRuns.command(matches[2] or "")</script>
+        <command />
+        <packageName />
+        <regex>^irun(?:\s+(.*))?$</regex>
+      </Alias>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Icesus Wide Chat</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <AliasGroup isActive="yes" isFolder="yes">
+        <name>Icesus Wide Chat</name>
+        <script />
+        <command />
+        <packageName />
+        <regex />
+        <Alias isActive="yes" isFolder="no">
+          <name>widechat</name>
+          <script>iceWideChat.set(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^widechat (full|compact|off|reset)$</regex>
+        </Alias>
+      </AliasGroup>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>IcesusUI</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <AliasGroup isActive="yes" isFolder="yes">
+        <name>IcesusUI</name>
+        <script />
+        <command />
+        <packageName />
+        <regex />
+        <Alias isActive="yes" isFolder="no">
+          <name>IcesusUI.Alias</name>
+          <script src="help.lua" />
+          <command />
+          <packageName />
+          <regex>^iui(?: +((?:help|performance)(?: +.*)?|[a-z]+))? *$</regex>
+        </Alias>
+      </AliasGroup>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Icesus Scion Invokes</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <Alias isActive="yes" isFolder="no">
+        <name>srname - remember Soul Rend target alias</name>
+        <script>scion_invokes.remember(matches[2] or "")</script>
+        <command />
+        <packageName />
+        <regex>^srname(?: (.*))?$</regex>
+      </Alias>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Icesus FKeys</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <Alias isActive="yes" isFolder="no">
+        <name>Icesus loadout selector</name>
+        <script>icesus_fkeys.command(matches[2])</script>
+        <command />
+        <packageName />
+        <regex>^fkeys(?:\s+(.*))?$</regex>
+      </Alias>
+    </AliasGroup>
+    <AliasGroup isActive="yes" isFolder="yes">
+      <name>Mapper Addon</name>
+      <script />
+      <command />
+      <packageName />
+      <regex />
+      <AliasGroup isActive="yes" isFolder="yes">
+        <name>Icesus-Goto</name>
+        <script />
+        <command />
+        <packageName />
+        <regex />
+        <Alias isActive="yes" isFolder="no">
+          <name>Goto travel</name>
+          <script>igoto.cmd(matches[2] or "")</script>
+          <command />
+          <packageName />
+          <regex>^(?:goto|gt)(?:\s+(.*?))?\s*$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>Room nickname</name>
+          <script>igoto.nick(matches[2] or "")</script>
+          <command />
+          <packageName />
+          <regex>^(?:rnick|rn)(?:\s+(.*?))?\s*$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>Hidden exit link</name>
+          <script>igoto.hlink(matches[2] or "")</script>
+          <command />
+          <packageName />
+          <regex>^(?:hlink|hl)(?:\s+(.*?))?\s*$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>Direction reroute</name>
+          <script>igoto.dirCmd(matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^(north|south|east|west|northeast|northwest|southeast|southwest|up|down|in|out|n|s|e|w|ne|nw|se|sw|u|d)$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
+          <name>Room danger flag</name>
+          <script>igoto.rd(matches[2] or "")</script>
+          <command />
+          <packageName />
+          <regex>^(?:rd)(?:\s+(.*?))?\s*$</regex>
+        </Alias>
+      </AliasGroup>
+    </AliasGroup>
+  </AliasPackage>
+  <ActionPackage />
+  <ScriptPackage>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Momentum Keybutton</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>Attack of Opportunity</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <Script isActive="yes" isFolder="no">
+          <name>AoO tracker</name>
+          <packageName />
+          <script src="momentum.lua" />
+          <eventHandlerList />
+        </Script>
+      </ScriptGroup>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Party Info</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>Party Info</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <Script isActive="yes" isFolder="no">
+          <name>partyinfo.core</name>
+          <packageName />
+          <script src="party.lua" />
+          <eventHandlerList>
+            <string>sysLoadEvent</string>
+            <string>sysInstall</string>
+          </eventHandlerList>
+        </Script>
+      </ScriptGroup>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>skill-loop</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>skill-loop</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <ScriptGroup isActive="yes" isFolder="yes">
+          <name>skill-loop</name>
+          <packageName />
+          <script />
+          <eventHandlerList />
+          <Script isActive="yes" isFolder="no">
+            <name>skill-loop functions</name>
+            <packageName />
+            <script src="skills.lua" />
+            <eventHandlerList>
+              <string>sysLoadEvent</string>
+            </eventHandlerList>
+          </Script>
+          <Script isActive="yes" isFolder="no">
+            <name>skill-loop gmcp combat handler</name>
+            <packageName />
+            <script src="skills-combat.lua" />
+            <eventHandlerList>
+              <string>sysLoadEvent</string>
+            </eventHandlerList>
+          </Script>
+        </ScriptGroup>
+      </ScriptGroup>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus Smooth Cooldowns</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Icesus Smooth Cooldowns</name>
+        <packageName />
+        <script src="cooldowns.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Mastery Changes</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Mastery Changes</name>
+        <packageName />
+        <script src="mastery.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus ASCII Mapper</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Icesus ASCII terrain symbols</name>
+        <packageName />
+        <script src="ascii.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus Runs</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Icesus run manager</name>
+        <packageName />
+        <script src="runs.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus Wide Chat</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>Icesus Wide Chat</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <Script isActive="yes" isFolder="no">
+          <name>widechat</name>
+          <packageName />
+          <script src="widechat.lua" />
+          <eventHandlerList />
+        </Script>
+      </ScriptGroup>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>IcesusUI</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>IcesusUI</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <Script isActive="yes" isFolder="no">
+          <name>IcesusUI.Script</name>
+          <packageName />
+          <script src="ui/chat.lua ui/performance.lua ui/mapper.lua ui/atlas.lua ui/exits.lua ui/entrances.lua ui/routes.lua ui/treasure.lua ui/passages.lua ui/encounter.lua ui/rewards.lua ui/effects.lua ui/sidebar.lua ui/layout.lua ui/live-map.lua ui/reload.lua" />
+          <eventHandlerList />
+        </Script>
+      </ScriptGroup>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus Scion Invokes</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Scion invoke targeting</name>
+        <packageName />
+        <script src="scion.lua" />
+        <eventHandlerList />
+      </Script>
+      <Script isActive="yes" isFolder="no">
+        <name>Scion function-key HUD bar</name>
+        <packageName />
+        <script src="keybar.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Icesus FKeys</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Icesus function key loadouts</name>
+        <packageName />
+        <script src="keys.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+    <ScriptGroup isActive="yes" isFolder="yes">
+      <name>Mapper Addon</name>
+      <packageName />
+      <script />
+      <eventHandlerList />
+      <ScriptGroup isActive="yes" isFolder="yes">
+        <name>Icesus-Goto</name>
+        <packageName />
+        <script />
+        <eventHandlerList />
+        <ScriptGroup isActive="yes" isFolder="yes">
+          <name>Icesus-Goto</name>
+          <packageName />
+          <script />
+          <eventHandlerList />
+          <Script isActive="yes" isFolder="no">
+            <name>igoto.core</name>
+            <packageName />
+            <script src="travel.lua" />
+            <eventHandlerList />
+          </Script>
+        </ScriptGroup>
+      </ScriptGroup>
+      <Script isActive="yes" isFolder="no">
+        <name>Mapper missing-exit repair</name>
+        <packageName />
+        <script src="exits-repair.lua" />
+        <eventHandlerList />
+      </Script>
+    </ScriptGroup>
+  </ScriptPackage>
+  <KeyPackage>
+    <KeyGroup isActive="yes" isFolder="yes">
+      <name>Movement Keybinds</name>
+      <packageName />
+      <script />
+      <command />
+      <keyCode>0</keyCode>
+      <keyModifier>0</keyModifier>
+      <Key isActive="yes" isFolder="no">
+        <name>North</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("n") else send("n") end</script>
+        <command />
+        <keyCode>56</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Northeast</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("ne") else send("ne") end</script>
+        <command />
+        <keyCode>57</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>East</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("e") else send("e") end</script>
+        <command />
+        <keyCode>54</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Southeast</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("se") else send("se") end</script>
+        <command />
+        <keyCode>51</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>South</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("s") else send("s") end</script>
+        <command />
+        <keyCode>50</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Southwest</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("sw") else send("sw") end</script>
+        <command />
+        <keyCode>49</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>West</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("w") else send("w") end</script>
+        <command />
+        <keyCode>52</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Northwest</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("nw") else send("nw") end</script>
+        <command />
+        <keyCode>55</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk north</name>
+        <packageName />
+        <script>send("N")</script>
+        <command />
+        <keyCode>56</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk northeast</name>
+        <packageName />
+        <script>send("NE")</script>
+        <command />
+        <keyCode>57</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk east</name>
+        <packageName />
+        <script>send("E")</script>
+        <command />
+        <keyCode>54</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk southeast</name>
+        <packageName />
+        <script>send("SE")</script>
+        <command />
+        <keyCode>51</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk south</name>
+        <packageName />
+        <script>send("S")</script>
+        <command />
+        <keyCode>50</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk southwest</name>
+        <packageName />
+        <script>send("SW")</script>
+        <command />
+        <keyCode>49</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk west</name>
+        <packageName />
+        <script>send("W")</script>
+        <command />
+        <keyCode>52</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Walk northwest</name>
+        <packageName />
+        <script>send("NW")</script>
+        <command />
+        <keyCode>55</keyCode>
+        <keyModifier>603979776</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Look</name>
+        <packageName />
+        <script>send("look")</script>
+        <command />
+        <keyCode>53</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Up</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("up") else send("up") end</script>
+        <command />
+        <keyCode>45</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Down</name>
+        <packageName />
+        <script>if igoto and igoto.dirCmd then igoto.dirCmd("down") else send("down") end</script>
+        <command />
+        <keyCode>43</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
+    </KeyGroup>
+    <KeyGroup isActive="yes" isFolder="yes">
+      <name>Momentum Keybutton</name>
+      <packageName />
+      <script />
+      <command />
+      <keyCode>0</keyCode>
+      <keyModifier>0</keyModifier>
+      <KeyGroup isActive="yes" isFolder="yes">
+        <name>Attack of Opportunity</name>
+        <packageName />
+        <script />
+        <command />
+        <keyCode>0</keyCode>
+        <keyModifier>0</keyModifier>
+        <Key isActive="yes" isFolder="no">
+          <name>F1 - use attack of opportunity</name>
+          <packageName />
+          <script>aoo.use()</script>
+          <command />
+          <keyCode>16777264</keyCode>
+          <keyModifier>0</keyModifier>
+        </Key>
+      </KeyGroup>
+    </KeyGroup>
+  </KeyPackage>
+</MudletPackage>

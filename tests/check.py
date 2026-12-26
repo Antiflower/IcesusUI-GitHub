@@ -1,0 +1,73 @@
+"""Compile the shipped scripts and run offline tests with the Lua 5.1 library."""
+import ctypes as C
+from ctypes.util import find_library
+import os
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def library():
+    path = os.environ.get("LUA51_LIBRARY") or find_library("lua5.1")
+    if not path and sys.platform == "win32":
+        candidates = (Path(os.environ["LOCALAPPDATA"]) / "Mudlet_64_").glob("app-*/lua51.dll")
+        path = max(candidates, key=lambda p: p.stat().st_mtime, default=None)
+    if not path:
+        raise SystemExit("Set LUA51_LIBRARY to the Lua 5.1 shared library.")
+    lua = C.CDLL(str(path))
+    for name, result, args in [
+        ("luaL_newstate", C.c_void_p, []),
+        ("luaL_openlibs", None, [C.c_void_p]),
+        ("luaL_loadstring", C.c_int, [C.c_void_p, C.c_char_p]),
+        ("lua_pcall", C.c_int, [C.c_void_p, C.c_int, C.c_int, C.c_int]),
+        ("lua_tolstring", C.c_char_p, [C.c_void_p, C.c_int, C.c_void_p]),
+        ("lua_settop", None, [C.c_void_p, C.c_int]),
+        ("lua_close", None, [C.c_void_p]),
+    ]:
+        fn = getattr(lua, name)
+        fn.restype, fn.argtypes = result, args
+    return lua
+
+
+def main():
+    with ZipFile(ROOT / "IcesusUI.mpackage") as package:
+        doc = ET.fromstring(package.read("IcesusUI.xml"))
+    aliases = [n.findtext("regex") for n in doc.iter("Alias")]
+    assert all(aliases) and len(aliases) == len(set(aliases))
+    assert len({n.findtext("name") for group in doc for n in group}) == 14
+    assert len(doc.findall(".//Alias[name='Icesus run commands']")) == 1
+    assert len(doc.findall(".//Alias[name='IcesusUI.Alias']")) == 1
+    lua = library()
+    state = lua.luaL_newstate()
+
+    def run(label, script, execute=True):
+        status = lua.luaL_loadstring(state, script.encode("utf-8"))
+        if not status and execute:
+            status = lua.lua_pcall(state, 0, 0, 0)
+        if status:
+            raise AssertionError(label + ": " + lua.lua_tolstring(state, -1, None).decode())
+        lua.lua_settop(state, 0)
+
+    try:
+        lua.luaL_openlibs(state)
+        scripts = [n for n in doc.iter() if (n.findtext("script") or "").strip()]
+        for node in scripts:
+            run(node.findtext("name"), node.findtext("script"), False)
+        print(f"Compiled {len(scripts)} Lua scripts in the installer.")
+        for name, kind, fn in [("IcesusUI.Alias", "Alias", "showHelp"),
+                               ("Icesus run manager", "Script", "startRuns"),
+                               ("Mastery Changes", "Script", "startMastery"),
+                               ("Icesus function key loadouts", "Script", "startKeys")]:
+            code = doc.findtext(f".//{kind}[name='{name}']/script")
+            run(name, f"function {fn}()\n{code}\nend")
+        run("smoke", (ROOT / "tests/smoke.lua").read_text(encoding="utf-8"))
+    finally:
+        lua.lua_close(state)
+    print("Passed help, planner, mastery and function key tests.")
+
+
+if __name__ == "__main__":
+    main()
