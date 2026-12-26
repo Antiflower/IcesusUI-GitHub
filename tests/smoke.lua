@@ -296,3 +296,128 @@ assert(#sent==0)
 icesus_fkeys.cleanup()
 bar.cleanup()
 assert(not next(active))
+
+-- Run the real shortcut alias and real combat handlers in a throwaway profile.
+startSkills()
+startLooper()
+local function loops(s)
+  links={}
+  matches={"loops "..s,s}
+  runShortcut()
+end
+local function hasShortcut(name)
+  return links["[Start "..name.."]"]~=nil
+end
+local openCount,runLoopCommand=0,icesusLoops.command
+icesusLoops.command=function(raw)
+  assert(raw=="")
+  openCount=openCount+1
+  return runLoopCommand(raw)
+end
+for i,query in ipairs({"help","help skills","help loop","help loops","help looper","help find loops","help full","help"}) do
+  links,input={}, "draft"
+  matches={"iui "..query,query}
+  showHelp()
+  assert(openCount==i-1 and input=="draft" and #sent==0)
+  if query=="help loops" then
+    local n=0
+    for label,fn in pairs(links) do
+      if label:match("^loops") then
+        fn()
+        n=n+1
+        assert(input==label:gsub("[A-Z].*$","") and #sent==0)
+      end
+    end
+    assert(n==10)
+    input="draft"
+  end
+  click("Open looper")
+  assert(openCount==i and input=="draft" and links["[+ Add command]"] and #sent==0)
+end
+icesusLoops.command=runLoopCommand
+click("+ Add command")
+assert(input=="loops add ")
+loops("add Rush use shield rush")
+assert(hasShortcut("rush") and not skill_loop.active and #sent==0)
+local stale=links["[Start rush]"]
+click("Edit rush")
+assert(input=="loops edit rush use shield rush")
+loops("edit rush use shield rush at orc")
+stale()
+assert(not skill_loop.active and #sent==0)
+loops("add rush kick")
+for _,bad in ipairs({"kick;;use strike","kick;cast fire","kick|cast ice","kick\ncast fire","kick && cast ice"}) do
+  loops("add chain "..bad)
+end
+loops("add second use shield punch")
+startLooper()
+loops("")
+assert(not hasShortcut("chain") and hasShortcut("second") and hasShortcut("rush") and #sent==0)
+gmcp={Char={Status={state="combat"}}}
+local start=links["[Start rush]"]
+click("Start rush")
+start()
+assert(skill_loop.active and #sent==1 and sent[1]=="game:use shield rush at orc")
+loops("second")
+assert(links["[Stop]"])
+loops("rush")
+assert(#sent==1 and skill_loop.cmd=="use shield rush at orc")
+maneuver()
+maneuver()
+assert(#sent==3 and sent[1]==sent[2] and sent[2]==sent[3])
+loops("")
+click("Save last")
+assert(input=="loops save ")
+loops("save myrush")
+assert(hasShortcut("myrush") and #sent==3)
+click("Stop")
+assert(not skill_loop.active)
+maneuver()
+assert(#sent==3)
+loops("second")
+assert(#sent==4 and sent[4]=="game:use shield punch")
+flee()
+autoStart()
+assert(not skill_loop.active and #sent==4)
+loops("")
+click("Delete myrush")
+local expired=links["[Confirm delete]"]
+click("Cancel")
+expired()
+loops("")
+assert(hasShortcut("myrush"))
+loops("delete myrush")
+loops("confirm second")
+loops("")
+assert(hasShortcut("second") and hasShortcut("myrush"))
+click("Delete myrush")
+click("Confirm delete")
+assert(not hasShortcut("myrush"))
+loops("delete second")
+loops("confirm second")
+startLooper()
+loops("")
+assert(hasShortcut("rush") and not hasShortcut("second") and #sent==4)
+-- No HP bypass on a saved command or an automatic restart.
+function tempTimer() return 77 end
+function killTimer(id) assert(id==77) end
+icesus={state={vitals={hp=10,hpmax=100}}}
+loops("add offer use blow of justice at orc to sacrifice 10% of health")
+loops("offer")
+assert(skill_loop.paused and #sent==4)
+stopLoop()
+autoStart()
+assert(skill_loop.paused and #sent==4)
+stopLoop()
+-- Invalid on-disk commands must never run or be overwritten.
+local fileName=keyHome.."/icesus-loops.txt"
+local broken=assert(io.open(fileName,"wb"))
+broken:write("bad\tkick;;use strike\n")
+broken:close()
+startLooper()
+loops("bad")
+loops("add replace kick")
+local check=assert(io.open(fileName,"rb"))
+assert(check:read("*a")=="bad\tkick;;use strike\n")
+check:close()
+assert(#sent==4 and not skill_loop.active)

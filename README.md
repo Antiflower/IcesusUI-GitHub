@@ -17,6 +17,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 | Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
 | Create, edit, walk or delete a saved run | [Run planner walkthrough](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
+| Save a combat command and repeat it | [Loop shortcuts](#loop-shortcuts) |
 | Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
 | Build a custom F2–F12 bar or check movement keys | [Key editor walkthrough](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
 | Check map writes, speed or memory | [Performance](#performance) · [Backups and troubleshooting](#backups-and-troubleshooting) |
@@ -38,7 +39,7 @@ This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses 
 
 Type `iui` or `iui help`. Try opening **Runs** and clicking the yellow `irun new NAME` example. Mudlet fills in `irun new` followed by a space. Type `Forest` and press **Enter** to create the run, or clear the line to cancel.
 
-- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs. **Open key editor** shows your F2–F12 shortcuts.
+- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs. **Open key editor** shows your F2–F12 shortcuts. **Open looper** lists saved combat commands.
 - **Yellow examples** replace whatever is in your command line. Edit the text before pressing **Enter**. Words like `NAME` and `TARGET` stand for your own text.
 - **White notes** explain features that work automatically or through buttons.
 
@@ -266,6 +267,30 @@ Type `iui xp` to check awards, elapsed time and earned experience. EXP per hour 
 - Mastery Changes compares complete mastery and tactic tables with your previous readings. `masteryreset` clears those local comparisons. Display each table again to establish a new starting point.
 
 ## Skills and key bindings
+
+### Loop shortcuts
+
+Type `loops` or click **Open looper** in `iui help`. Each shortcut stores **one game command**. The looper repeats that same command at combat openings. It cannot rotate between skills or spells.
+
+1. Click **+ Add command**. Mudlet fills in `loops add `. Type `rush use shield rush` and press **Enter**. The full line reads `loops add rush use shield rush`. Saving sends nothing to the game.
+2. Check the command under **Start rush**. When you're ready, click **Start rush** or type `loops rush`. **Starting sends the command immediately.**
+3. Click **Stop** or type `loopstop` before choosing another shortcut. **Save last** lets you name the last loop command without repeating it.
+
+Use a short, one-word name. Enter the full command you would send to Icesus, such as `use shield rush`. Mudlet aliases and command chains aren't expanded. Avoid command separators when typing because Mudlet can split a line before it reaches the editor.
+
+| Click | Type | Result |
+| --- | --- | --- |
+| **Open looper** | `loops` | Show shortcuts and the active or last command |
+| **+ Add command** | `loops add rush use shield rush` | Save a new shortcut |
+| **Save last** | `loops save opener` | Save the last loop command under a new name |
+| **Edit rush** | `loops edit rush use shield rush at orc` | Change the saved command without starting it |
+| **Start rush** | `loops rush` | Start repeating the saved command |
+| **Stop** | `loops stop` or `loopstop` | Stop the active loop |
+| **Delete rush** | `loops delete rush` | Review the shortcut before removing it |
+| **Confirm delete** or **Cancel** | `loops confirm rush` or `loops cancel` | Remove the reviewed shortcut or keep it |
+| **Help** | `loops help` or `iui help loops` | Read the command reference |
+
+Editing or deleting a shortcut leaves the current and last loop commands alone. Your shortcuts stay in your Mudlet profile across restarts.
 
 ### Repeating skills
 

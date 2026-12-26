@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.20.0
+
+- Type `loops` or click **Open looper** in `iui help` to save, edit and start individual combat commands. Each shortcut repeats one command. Stop the current loop before starting another.
+- Use **Save last** to keep a shortcut to your last loop command. Saved shortcuts stay in your Mudlet profile across restarts.
+- Keep the health check when a saved sacrifice command restarts.
+
 ## 0.19.0
 
 - Press **Numpad /** to walk to the next stop on a saved run and pause, just like `irun next`. The regular slash key stays available for typing.

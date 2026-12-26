@@ -22,6 +22,12 @@ end
 
 function skill_loop_send(cmd)
   skill_loop_cancel_recovery()
+  -- A saved sacrifice command can also return through loop or auto-start.
+  -- Those paths restore the command text without the original HP flag.
+  if not skill_loop.sacrifice and cmd:lower():find("%s+to%s+sacrifice%f[%A]") then
+    skill_loop.sacrifice = true
+    return skill_loop_check_hp()
+  end
   send(cmd, false)
 end
 

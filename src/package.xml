@@ -924,6 +924,13 @@ skill_loop_send(skill_loop.cmd)</script>
       <command />
       <packageName />
       <regex />
+      <Alias isActive="yes" isFolder="no">
+        <name>Icesus loop shortcuts</name>
+        <script>icesusLoops.command(matches[2] or "")</script>
+        <command />
+        <packageName />
+        <regex>^loops(?: +(.*))?$</regex>
+      </Alias>
       <AliasGroup isActive="yes" isFolder="yes">
         <name>skill-loop</name>
         <script />
@@ -1269,6 +1276,12 @@ skill_loop_start(cmd, false)</script>
       <packageName />
       <script />
       <eventHandlerList />
+      <Script isActive="yes" isFolder="no">
+        <name>Icesus loop shortcuts</name>
+        <packageName />
+        <script src="looper.lua" />
+        <eventHandlerList />
+      </Script>
       <ScriptGroup isActive="yes" isFolder="yes">
         <name>skill-loop</name>
         <packageName />

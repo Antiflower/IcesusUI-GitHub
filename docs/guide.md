@@ -50,6 +50,8 @@ The number pad handles movement. Ctrl plus a direction requests road walking. F1
 | F10 | — | Putrefy |
 | F11 | — | Bat Form |
 
+Open [Loop shortcuts](../README.md#loop-shortcuts) with `loops` or the **Open looper** link in `iui help`. Save one command with `loops add rush use shield rush`. Click **Start rush** or type `loops rush` to send it immediately and repeat just that command. Use `loopstop` before switching.
+
 Use `iui help skills` for skill aliases. The skill loop can reuse the last skill when an attack begins. To disable this behaviour, open Mudlet's trigger editor and disable **skill-loop auto-start on new attack**. Mastery comparisons stay local. `masteryreset` clears the saved baselines.
 
 ### Editing function keys
@@ -77,6 +79,7 @@ The installer contains the public terrain grid. Your visits, destinations and sa
 | `Icesus.map.dat`, `Icesus.idmap.lua` | Core map and room identities |
 | `IcesusUI-map.sqlite3` and any companion files | Room changes, exits, symbols and visits |
 | `IcesusRuns.lua`, `IcesusRuns.lua.bak` | Saved runs and the previous saved version |
+| `icesus-loops.txt`, `icesus-loops.txt.bak` | Your single-command loop shortcuts and the previous saved version |
 | `IcesusGoto.*.lua`, `IcesusUI-entrances.tsv` | Mapper preferences, nicknames, custom exits, dangers and entrances |
 | `mastery_changes_history.lua` | Mastery history |
 | `icesus-fkeys.txt`, `icesus-fkeys.txt.bak` | Active layout, custom labels and commands, and the previous saved version |

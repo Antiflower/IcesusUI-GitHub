@@ -2,6 +2,7 @@
 import ctypes as C
 from ctypes.util import find_library
 import os
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -41,6 +42,12 @@ def main():
     assert len({n.findtext("name") for group in doc for n in group}) == 14
     assert len(doc.findall(".//Alias[name='Icesus run commands']")) == 1
     assert len(doc.findall(".//Alias[name='IcesusUI.Alias']")) == 1
+    shortcut, = doc.findall(".//Alias[name='Icesus loop shortcuts']")
+    assert shortcut.get("isActive") == "yes" and not shortcut.findtext("command")
+    for example in ("loops", "loops rush", "loops add rush use shield rush"):
+        assert [pattern for pattern in aliases if re.fullmatch(pattern, example)] == [shortcut.findtext("regex")]
+    for example in ("loop", "loop orc", "loopstop", "bjstop"):
+        assert not re.fullmatch(shortcut.findtext("regex"), example)
     slash, = [key for key in doc.iter("Key") if key.findtext("keyCode") == "47"]
     assert slash.get("isActive") == "yes" and slash.findtext("keyModifier") == "536870912"
     assert not slash.findtext("command")
@@ -63,6 +70,13 @@ def main():
         print(f"Compiled {len(scripts)} Lua scripts in the installer.")
         run("Numpad /", "function keypadNext()\n" + slash.findtext("script") + "\nend")
         for name, kind, fn in [("IcesusUI.Alias", "Alias", "showHelp"),
+                               ("Icesus loop shortcuts", "Alias", "runShortcut"),
+                               ("Icesus loop shortcuts", "Script", "startLooper"),
+                               ("skill-loop functions", "Script", "startSkills"),
+                               ("skill-loop maneuver slot free", "Trigger", "maneuver"),
+                               ("skill-loop auto-start on new attack", "Trigger", "autoStart"),
+                               ("skill-loop fleeing", "Trigger", "flee"),
+                               ("loopstop", "Alias", "stopLoop"),
                                ("Icesus run manager", "Script", "startRuns"),
                                ("Mastery Changes", "Script", "startMastery"),
                                ("Scion function-key HUD bar", "Script", "startBar"),
@@ -74,7 +88,7 @@ def main():
             run("smoke", (ROOT / "tests/smoke.lua").read_text(encoding="utf-8"))
     finally:
         lua.lua_close(state)
-    print("Passed help, planner, mastery and function key tests.")
+    print("Passed help, planner, mastery, function key and single-command looper tests.")
 
 
 if __name__ == "__main__":

@@ -40,6 +40,17 @@ local topics = {
     {"iui fight","Inspect the current encounter."},{"iui fights","List recent encounters."},
     {"iui effects","Review tracked effects."},{"loop","Repeat the last skill."},
     {"loop TARGET","Repeat against another target.","loop "},{"loopstop","Stop repeating the skill."}},
+  {"Looper","Save shortcuts for one combat command at a time.",
+    {"loops","Open the clickable shortcut menu."},
+    {"loops add NAME COMMAND","Save one game command without sending it.","loops add "},
+    {"loops save NAME","Name the last loop command.","loops save "},
+    {"loops edit NAME COMMAND","Replace a saved command.","loops edit "},
+    {"loops NAME","Start one saved command immediately.","loops "},
+    {"loops stop","Stop the active loop, like loopstop."},
+    {"loops delete NAME","Review the shortcut before deleting.","loops delete "},
+    {"loops confirm NAME","Confirm the reviewed deletion.","loops confirm "},
+    {"loops cancel","Cancel deletion and return to your list."},
+    {"loops help","Read examples and usage."}},
   {"Session", "Review experience gains and reset tracking.",
     {"iui xp","Show session experience."},{"iui resetxp","Restart XP tracking and keep fight history."},
     {"iui reset","Reset the session and fight history."}},
@@ -177,6 +188,13 @@ local function plannerLink()
     echo("\n  Enable Icesus Runs to open the planner.\n")
   end,"Open saved runs without starting travel",true)
 end
+local function looperLink()
+  cecho("  ")
+  cechoLink("<sky_blue>[Open looper]<reset>",function()
+    if icesusLoops then return icesusLoops.command("") end
+    echo("\n  Enable skill-loop to manage shortcuts.\n")
+  end,"Manage one-command shortcuts without starting combat",true)
+end
 local function keyLink()
   cecho("  ")
   cechoLink("<sky_blue>[Open key editor]<reset>",function()
@@ -208,7 +226,9 @@ function show(query)
     plannerLink()
     if compact then echo("\n") end
     keyLink()
-    cecho((compact and "\n  " or "   ").."<light_steel_blue>Try iui help map, iui help loop or iui help find party.<reset>\n\n")
+    if compact then echo("\n") end
+    looperLink()
+    cecho("\n  <light_steel_blue>Try iui help map, iui help loop or iui help find party.<reset>\n\n")
     for i,t in ipairs(topics) do
       cecho("  ")
       link(t[1],t[1],t[2])
@@ -232,6 +252,7 @@ function show(query)
     if query=="full" then heading("IcesusUI commands","Click a command to edit it.") end
     for _,t in ipairs(topics) do
       local selected = (t==byName["Keys and targets"] and query=="keys") or query==t[1]:lower() or (t==byName.Runs and query:match("^irun "))
+        or (t==byName.Looper and (query=="loop" or query:match("^loops ")))
       for i=3,#t do
         local cmd=t[i][1]:lower()
         if query==cmd or (query~="iui" and query==cmd:match("^%S+")) or cmd=="iui "..query then selected=true end
@@ -244,6 +265,10 @@ function show(query)
             if selected then heading(t[1],"Click a command to edit it before sending.")
             else cecho("\n  "); link(t[1],t[1],t[2]); cecho("\n") end
             if t==byName["Keys and targets"] then keyLink(); echo("\n") end
+            if t==byName.Looper or (t==byName.Skills and query=="skills") then
+              looperLink()
+              cecho("\n  <light_steel_blue>Use one command at a time. Stop with loopstop before switching.<reset>\n\n")
+            end
             if t==byName.Runs then
               plannerLink()
               cecho((compact and "\n  " or "   ").."<light_steel_blue>Finish irun or gt ow travel before switching.<reset>\n\n")
