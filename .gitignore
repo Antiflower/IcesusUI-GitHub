@@ -24,5 +24,6 @@ __pycache__/
 *.idmap.lua
 *.settings.lua
 IcesusRuns.lua*
+icesus-fkeys.txt*
 *.log
 *.zip

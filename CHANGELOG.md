@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.18.0
+
+- Open the clickable F2–F12 editor from `iui help`, `iui keys`, `fkeys` or a label on the bar. F1 remains Momentum.
+- Customise Gaesati and Scion separately or start with an empty Custom layout. Assign a label and one or more commands or aliases per key.
+- Preview and save edits, confirm removals and restore built-in actions. Existing profile layout selections carry forward.
+
 ## 0.17.0
 
 First combined public build of IcesusUI.

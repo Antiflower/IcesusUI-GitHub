@@ -1,4 +1,5 @@
 local arg = matches[2] or ""
+if arg=="keys" or arg=="fkeys" then return icesus_fkeys.command("") end
 if arg=="performance" or arg:match("^performance +") then
   return IcesusUI.performance.show(arg:sub(12))
 end
@@ -62,9 +63,13 @@ local topics = {
     {"irun next","Travel to one stop and pause. The last wraps to stop 1."},
     {"irun stop","Cancel travel and keep the destination."},
     {"Delete run","In Saved runs, click Delete run, check the name and confirm.",false}},
-  {"Keys and targets", "Choose function keys and name Scion targets.",
-    {"fkeys","Check the active loadout."},{"fkeys gaesati","Use Gaesati keys."},
-    {"fkeys scion","Use Scion keys."},{"srname ALIAS","Name the pending target.","srname "},
+  {"Keys and targets", "Build your F2–F12 bar and name Scion targets.",
+    {"fkeys","Open the clickable key editor."},{"iui keys","Open the key editor."},
+    {"fkeys F2","Edit a key from F2 to F12."},{"fkeys custom","Switch to your own layout."},
+    {"fkeys gaesati","Use Gaesati keys."},{"fkeys scion","Use Scion keys."},
+    {"Label and Add command","Fill in a label and one command or alias per step, then click Save.",false},
+    {"Clear key","Unbind a key or restore its default after confirmation.",false},
+    {"srname ALIAS","Name the pending target.","srname "},
     {"srname ALIAS = DESCRIPTION","Save a target in this room.","srname "}},
   {"Skills","Repeat a skill with an optional target.",
     {"bj","Blow of justice."},{"bjj","Blow of justice with judgment."},
@@ -171,6 +176,13 @@ local function plannerLink()
     echo("\n  Enable Icesus Runs to open the planner.\n")
   end,"Open saved runs without starting travel",true)
 end
+local function keyLink()
+  cecho("  ")
+  cechoLink("<sky_blue>[Open key editor]<reset>",function()
+    if icesus_fkeys then return icesus_fkeys.command("") end
+    echo("\n  Enable Icesus FKeys to edit shortcuts.\n")
+  end,"Edit F2 to F12 without activating a key",true)
+end
 local function heading(title, note)
   cecho("\n<orange>"..title.."<reset>"..(#title+#note+3>width and "\n  " or "  ").."<light_steel_blue>"..note.."<reset>\n\n")
 end
@@ -193,6 +205,8 @@ function show(query)
   if query == "" then
     heading("IcesusUI","Click a topic or type iui help TOPIC.")
     plannerLink()
+    if compact then echo("\n") end
+    keyLink()
     cecho((compact and "\n  " or "   ").."<light_steel_blue>Try iui help map, iui help loop or iui help find party.<reset>\n\n")
     for i,t in ipairs(topics) do
       cecho("  ")
@@ -216,7 +230,7 @@ function show(query)
     if search then heading("Search results",search) end
     if query=="full" then heading("IcesusUI commands","Click a command to edit it.") end
     for _,t in ipairs(topics) do
-      local selected = query==t[1]:lower() or (t==byName.Runs and query:match("^irun "))
+      local selected = (t==byName["Keys and targets"] and query=="keys") or query==t[1]:lower() or (t==byName.Runs and query:match("^irun "))
       for i=3,#t do
         local cmd=t[i][1]:lower()
         if query==cmd or (query~="iui" and query==cmd:match("^%S+")) or cmd=="iui "..query then selected=true end
@@ -228,6 +242,7 @@ function show(query)
           if first then
             if selected then heading(t[1],"Click a command to edit it before sending.")
             else cecho("\n  "); link(t[1],t[1],t[2]); cecho("\n") end
+            if t==byName["Keys and targets"] then keyLink(); echo("\n") end
             if t==byName.Runs then
               plannerLink()
               cecho((compact and "\n  " or "   ").."<light_steel_blue>Finish irun or gt ow travel before switching.<reset>\n\n")

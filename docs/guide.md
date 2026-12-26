@@ -34,7 +34,7 @@ Outdoors, `@` marks your location. Grey tiles show the shape of unvisited terrai
 
 ## Skills and key bindings
 
-The number pad handles movement. Ctrl plus a direction requests road walking. F1 uses available combat momentum. F2 is unassigned by IcesusUI. Use `fkeys` to check the selection. The default is Gaesati.
+The number pad handles movement. Ctrl plus a direction requests road walking. F1 uses available combat momentum. F2 and F12 are initially free. The default layout is Gaesati.
 
 | Key | `fkeys gaesati` | `fkeys scion` |
 | --- | --- | --- |
@@ -50,6 +50,22 @@ The number pad handles movement. Ctrl plus a direction requests road walking. F1
 
 Use `iui help skills` for skill aliases. The skill loop can reuse the last skill when an attack begins. To disable this behaviour, open Mudlet's trigger editor and disable **skill-loop auto-start on new attack**. Mastery comparisons stay local. `masteryreset` clears the saved baselines.
 
+### Editing function keys
+
+Click **Open key editor** in `iui help` or type `fkeys`. Select a layout, then a key. You can also go directly to a key with `fkeys F2` through `fkeys F12`. Clicking a label on the bar opens that key's editor. Clicking F1 opens the layout list.
+
+| Control | How to use it |
+| --- | --- |
+| **Gaesati**, **Scion**, **Custom** | Switch immediately. The equivalent commands are `fkeys gaesati`, `fkeys scion` and `fkeys custom`. Edits stay with their layout. |
+| **Label** | Edit the text after `fkeys label` and press Enter. A label change alone keeps the original action, including Scion targeting. |
+| **Replace action** | Replace a built-in action with your own command or alias. Keep the `fkeys action 1` prefix. |
+| **Add command** | Append one step. Enter the command after the step number and press Enter. Use a separate step for each command. |
+| **Edit 1**, **Remove 1** | Change or remove the numbered step in the draft. |
+| **Save**, **Cancel** | Save updates the bar and binding together. Cancel discards the draft. Use the newest menu after each change. |
+| **Clear key**, **Restore default** | Review the change and confirm it. Restore is available for built-in keys you changed or cleared. |
+
+For example, set the label to `Status`, then add `iui xp` and `iui effects` as separate steps. After saving, one keypress displays both local reports. Steps run immediately in order. Avoid putting multiple commands on one input line because Mudlet can send text after a command separator before you save.
+
 ## Local data and recovery
 
 The installer contains the public terrain grid. Your visits, destinations and saved runs live in your own Mudlet profile. Important files include the following.
@@ -60,6 +76,7 @@ The installer contains the public terrain grid. Your visits, destinations and sa
 | `IcesusUI-map.sqlite3` and any companion files | Room changes, exits, symbols and visits |
 | `IcesusRuns.lua`, `IcesusRuns.lua.bak` | Saved runs and the previous saved version |
 | `IcesusGoto.*.lua`, `IcesusUI-entrances.tsv` | Mapper preferences, nicknames, custom exits, dangers and entrances |
-| `mastery_changes_history.lua`, `icesus-fkeys.txt` | Mastery history and function key selection |
+| `mastery_changes_history.lua` | Mastery history |
+| `icesus-fkeys.txt`, `icesus-fkeys.txt.bak` | Active layout, custom labels and commands, and the previous saved version |
 
 For a consistent backup, close the profile and copy the whole profile folder. Restore the map and database from the same backup. The core alone does not read the extra SQLite records. To hide the layout temporarily, use `iui off` instead of uninstalling. For a full rollback, return to the profile backup from before installation. Keep newer backups too if you have explored since then.

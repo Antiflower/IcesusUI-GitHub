@@ -1,4 +1,5 @@
 -- Stand-ins for Mudlet functions. No profile, network or game is needed.
+local openFile=io.open
 function getMudletHomeDir() return "mock" end
 io.open=function() return nil end
 io.exists=function() return false end
@@ -52,24 +53,55 @@ masteryChanges.history.guild={test={percent=20,nextValue=99}}
 masteryChanges.read("Your 'test' mastery has increased!")
 assert(masteryChanges.history.guild.test.nextValue==0 and writes==1)
 
-local active,handlers={},{}
+-- Exercise real writes and replacements in a fresh temporary directory.
+function getMudletHomeDir() return keyHome end
+io.open=openFile
+io.exists=function(path)
+  local f=io.open(path,"rb")
+  if not f then return false end
+  f:close()
+  return true
+end
+local file=keyHome.."/icesus-fkeys.txt"
+local old=assert(io.open(file,"w"))
+old:write("gaesati")
+old:close()
+local active,handlers,sent={},{},{}
 mudlet={key={}}
 for i=1,12 do mudlet.key["F"..i]=i end
 function tempKey(code,fn)
-  assert(code and not active[code])
+  assert(code and code>1 and not active[code],"duplicate or reserved key")
   active[code]=fn
   return code
 end
-function killKey(code) active[code]=nil end
+function killKey(code) assert(active[code]);active[code]=nil end
 function enableKey(name) assert(name:match("^F1 ")) end
 function registerAnonymousEventHandler(event,fn) handlers[event]=fn;return event end
 function killAnonymousEventHandler(event) handlers[event]=nil end
+function getCommandSeparator() return ";;" end
+function expandAlias(cmd,show) assert(show==false);sent[#sent+1]=cmd end
+function send(cmd) sent[#sent+1]="game:"..cmd end
+scion_invokes={
+  soulRend=function() sent[#sent+1]="target:rend" end,
+  putrefy=function() sent[#sent+1]="target:putrefy" end
+}
+local function keys(s) links={};icesus_fkeys.command(s) end
+local function click(s)
+  local action=assert(links["["..s.."]"],s)
+  links={}
+  action()
+end
+local function typeField(name,expected,value)
+  click(name)
+  assert(input=="fkeys "..expected,input)
+  keys(input:sub(7)..value)
+end
 startKeys()
 for _,mode in ipairs({"gaesati","scion","gaesati"}) do
-  icesus_fkeys.command(mode)
+  keys(mode)
   assert(not active[1] and not active[2])
   local last=mode=="gaesati" and 9 or 11
-  for i=3,11 do
+  for i=3,12 do
     if i<=last then
       assert(active[i] and icesus_fkeys.entries[i-1].key=="F"..i)
     else
@@ -77,5 +109,142 @@ for _,mode in ipairs({"gaesati","scion","gaesati"}) do
     end
   end
 end
+for _,query in ipairs({"help","help keys","help find fkeys"}) do
+  matches={"iui "..query,query}
+  links,input={},"unfinished"
+  showHelp()
+  click("Open key editor")
+  assert(input=="unfinished")
+  for n=2,12 do assert(links["[F"..n.."]"]) end
+end
+click("F2")
+typeField("Label","label ","Check <HP> & SP")
+assert(not links["[Save]"])
+typeField("Add command","action 1 ","Test Alias")
+typeField("Add command","action 2 ","look")
+local expired=assert(links["[Save]"])
+click("Save")
+assert(#sent==0 and active[2])
+local before=active[2]
+expired()
+assert(active[2]==before and #sent==0)
+active[2]()
+assert(table.concat(sent,",")=="Test Alias,look")
+sent={}
+startKeys()
+assert(active[2] and icesus_fkeys.active[2].label=="Check <HP> & SP")
+keys("f2")
+typeField("Edit 1","action 1 Test Alias"," Changed")
+click("Remove 2")
+click("Cancel")
+active[2]()
+assert(table.concat(sent,",")=="Test Alias,look")
+sent={}
+keys("F2")
+click("Remove 2")
+click("Save")
+active[2]()
+assert(table.concat(sent,",")=="Test Alias")
+sent={}
+keys("scion")
+assert(not active[2])
+active[3]();active[10]()
+assert(table.concat(sent,",")=="target:rend,target:putrefy")
+keys("F3")
+typeField("Label","label Soul Rend","!")
+click("Save")
+active[3]()
+assert(sent[3]=="target:rend")
+sent={}
+keys("F3")
+typeField("Replace action","action 1 ","putrefy")
+click("Save")
+active[3]()
+assert(#sent==1 and sent[1]=="putrefy")
+keys("F3")
+click("Clear key")
+local stale=links["[Confirm clear]"]
+click("Cancel")
+stale()
+assert(active[3])
+keys("F3")
+click("Clear key")
+click("Confirm clear")
+assert(not active[3])
+startKeys()
+assert(not active[3] and icesus_fkeys.mode=="scion")
+keys("F3")
+click("Restore default")
+click("Confirm restore")
+active[3]()
+assert(#sent==2 and sent[2]=="target:rend")
+sent={}
+click("Custom")
+assert(not next(active))
+for n=2,12 do
+  click("F"..n)
+  typeField("Label","label ","Action "..n)
+  typeField("Add command","action 1 ","cmd "..n)
+  click("Save")
+end
+handlers.sysLoadEvent()
+startKeys()
+assert(#sent==0 and #icesus_fkeys.entries==12)
+for n=2,12 do active[n]();assert(sent[n-1]=="cmd "..n) end
+assert(#sent==11)
+keys("F12")
+keys("label should not persist")
+local rename=os.rename
+os.rename=function(from,to)
+  if from==file..".tmp" then return nil end
+  return rename(from,to)
+end
+click("Save")
+os.rename=rename
+startKeys()
+assert(icesus_fkeys.active[12].label=="Action 12")
+keys("F12")
+click("Clear key")
+click("Confirm clear")
+assert(active[11] and not active[12])
+click("Gaesati")
+assert(active[2] and active[3] and not active[10])
+active[3]()
+assert(sent[#sent]=="game:roar cry for carnage")
 handlers.sysUninstallPackage(nil,"IcesusUI")
 assert(not next(active) and not next(handlers))
+
+-- The label callbacks follow the current slots when the bar changes shape.
+function tempTimer() return 1 end
+function killTimer() end
+local w=1200
+local noop=function() end
+icesus={palette={bgPanel="#000",border="#555",text="#fff",ice="#abc"},
+  hud={expGauge={get_x=function() return 0 end,get_width=function() return 400 end,get_y=function() return 50 end},
+    banner={get_x=function() return 0 end,get_width=function() return w end,get_height=function() return 100 end}}}
+Geyser={Label={new=function()
+  return {move=noop,resize=noop,setStyleSheet=noop,delete=noop,
+    setClickCallback=function(self,cb) self.click=cb end,
+    echo=function(self,s) self.html=s end,
+    show=function(self) self.visible=true end,hide=function(self) self.visible=false end,
+    setToolTip=function(self,s) self.tip=s end}
+end}}
+startBar()
+startKeys()
+local bar=scion_keybar
+bar.layout()
+assert(bar.labels[2].tip:find("&lt;HP&gt;") and not bar.labels[2].html:find("<HP>"))
+keys("scion");bar.layout()
+assert(bar.labels[2].tip:find("F3 Soul Rend"))
+links={};sent={}
+bar.labels[2].click()
+assert(links["[Replace action]"] and #sent==0)
+keys("custom");bar.layout()
+assert(bar.labels[2].tip:find("F2 Action 2"))
+w=800
+keys("gaesati");bar.layout()
+assert(not bar.labels[10].visible)
+assert(#sent==0)
+icesus_fkeys.cleanup()
+bar.cleanup()
+assert(not next(active))

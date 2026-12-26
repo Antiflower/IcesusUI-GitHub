@@ -27,6 +27,19 @@ end
 local function escape(text)
   return text:gsub("&","&amp;"):gsub("<","&lt;"):gsub(">","&gt;")
 end
+-- Fit short names in the same six-column grid without splitting UTF-8.
+local function fit(text,limit)
+  if limit<=0 then return "" end
+  local chars={}
+  for ch in text:gmatch(".[\128-\191]*") do
+    if #chars==limit then
+      chars[limit]="…"
+      break
+    end
+    chars[#chars+1]=ch
+  end
+  return table.concat(chars)
+end
 function K.hookParty()
   if not partyinfo or type(partyinfo.fitBanner) ~= "function" or partyinfo.fitBanner == K.partyWrapper then return end
   K.partyOwner, K.partyOriginal = partyinfo, partyinfo.fitBanner
@@ -70,13 +83,21 @@ function K.layout()
     if not label then
       label=Geyser.Label:new({name="scion.keybar."..i,x=0,y=0,width=10,height=10})
       K.labels[i]=label
+      local index=i
+      label:setClickCallback(function()
+        local current=K.entries[index]
+        if current and icesus_fkeys then
+          icesus_fkeys.command(current.key=="F1" and "" or current.key)
+        end
+      end)
     end
     label:move(x+((i-1)%columns)*cellW,y+math.floor((i-1)/columns)*cellH)
     label:resize(cellW-4,cellH-3)
     label:setStyleSheet(string.format("background-color:%s; border:1px solid %s; border-radius:3px; color:%s; font-family:'DejaVu Sans Mono'; font-size:10px; padding:0px;",palette.bgPanel,palette.border,palette.text))
     local text=cellW>=100 and entry.label or (cellW>=55 and K.compact[i] or "")
+    text=fit(text,math.floor((cellW-10)/6.1)-#entry.key-1)
     label:echo(string.format('<center><span style="color:%s;font-weight:bold">%s</span> %s</center>',palette.ice,entry.key,escape(text)))
-    label:setToolTip(entry.key.." - "..entry.detail)
+    label:setToolTip(escape(entry.key.." "..entry.label.." - "..entry.detail.." · Click to edit keys"))
     label:show()
   end
 end

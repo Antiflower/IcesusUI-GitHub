@@ -4,6 +4,7 @@ from ctypes.util import find_library
 import os
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
@@ -60,10 +61,13 @@ def main():
         for name, kind, fn in [("IcesusUI.Alias", "Alias", "showHelp"),
                                ("Icesus run manager", "Script", "startRuns"),
                                ("Mastery Changes", "Script", "startMastery"),
+                               ("Scion function-key HUD bar", "Script", "startBar"),
                                ("Icesus function key loadouts", "Script", "startKeys")]:
             code = doc.findtext(f".//{kind}[name='{name}']/script")
             run(name, f"function {fn}()\n{code}\nend")
-        run("smoke", (ROOT / "tests/smoke.lua").read_text(encoding="utf-8"))
+        with TemporaryDirectory() as temp:
+            run("temp path", f"keyHome=[[{Path(temp).as_posix()}]]")
+            run("smoke", (ROOT / "tests/smoke.lua").read_text(encoding="utf-8"))
     finally:
         lua.lua_close(state)
     print("Passed help, planner, mastery and function key tests.")

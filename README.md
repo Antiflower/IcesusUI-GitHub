@@ -8,7 +8,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 
 [![IcesusUI in Mudlet with chat above the game console, a map and party formation on the right, and resource bars below](docs/screenshots/icesusui-overview.png)](docs/screenshots/icesusui-overview.png)
 
-*Select any screenshot to see it at full size. This profile uses a custom F2 shortcut. The public package leaves F2 free.*
+*Select any screenshot to see it at full size. F2 starts empty. [Build your own shortcuts](#custom-function-keys) to add labels like those in the screenshot.*
 
 | What would you like to do? | Start here |
 | --- | --- |
@@ -18,7 +18,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 | Save, edit or walk a route | [Run planner](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
 | Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
-| Choose skill shortcuts and movement keys | [Skills and key bindings](#skills-and-key-bindings) |
+| Set up F2–F12 or check movement keys | [Custom function keys](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
 | Check map writes, speed or memory | [Performance](#performance) · [Backups and troubleshooting](#backups-and-troubleshooting) |
 
 ## Install
@@ -38,7 +38,7 @@ This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses 
 
 Type `iui` or `iui help`. Try opening **Runs** and clicking the yellow `irun new NAME` example. Mudlet fills in `irun new` followed by a space. Type `Forest` and press **Enter** to create the run, or clear the line to cancel.
 
-- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs without starting travel.
+- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs. **Open key editor** shows your F2–F12 shortcuts.
 - **Yellow examples** replace whatever is in your command line. Edit the text before pressing **Enter**. Words like `NAME` and `TARGET` stand for your own text.
 - **White notes** explain features that work automatically or through buttons.
 
@@ -254,13 +254,28 @@ Use the number pad for movement. Hold **Ctrl** with a direction to request road 
 1 SW     2 S     3 SE
 ```
 
-**F1** uses available combat momentum. IcesusUI leaves **F2** free. Type `fkeys` to check the active layout. Choose `fkeys gaesati` (the default) or `fkeys scion`. The selection is saved in your profile. Hover over the function key labels to see what each key does.
+### Custom function keys
+
+Type `fkeys` or `iui keys`, or click **Open key editor** in `iui help`. **F1** stays reserved for Momentum. Choose **Gaesati** (the default), **Scion** or **Custom**. Each layout remembers its own F2–F12 bindings. Custom starts empty, so you can build a bar from scratch.
+
+**Try a shortcut that opens help.**
+
+1. Click **F12**. Choose **Label**, leave the prepared `fkeys label` text in place, add `Key Help` and press **Enter**.
+2. Choose **Add command**, add `iui help keys` after the prepared text and press **Enter**. This updates the preview without running anything.
+3. Click **Save**. The bar beside your EXP gauge now shows **F12 Key Help**. Press **F12** to open help.
+
+**Click a bar label to edit it. Press the physical key to run it.** Hover over a label to read the full action. The bar uses shorter labels when space is tight.
+
+Add one game command or Mudlet alias per step. Use **Add command** again for a sequence. A keypress runs the steps in order without waiting for replies. Check for other Mudlet bindings on the same key before using it.
+
+Use **Cancel** to discard a draft. **Clear key** removes a binding after confirmation. For a changed or cleared preset, choose **Restore default** to recover the original action. See the [key editor guide](docs/guide.md#editing-function-keys) for editing steps and saved settings.
 
 <details>
-<summary>Compare Gaesati and Scion function keys</summary>
+<summary>Compare the original Gaesati and Scion bindings</summary>
 
 | Key | Gaesati | Scion |
 | --- | --- | --- |
+| F2 | — | — |
 | F3 | Carnage | Soul Rend |
 | F4 | Screech | Fleshcraft |
 | F5 | Gorehowl | Mantle of Darkness |
@@ -270,6 +285,7 @@ Use the number pad for movement. Hold **Ctrl** with a direction to request road 
 | F9 | Bellow | Blood Sacrifice |
 | F10 | — | Putrefy |
 | F11 | — | Bat Form |
+| F12 | — | — |
 
 Soul Rend and Putrefy select from active combat targets. If the UI needs a shorter name, use `srname ALIAS` for the pending target or `srname ALIAS = DESCRIPTION` with the full creature description while in its room. Use a name without a number so the UI can reuse it.
 

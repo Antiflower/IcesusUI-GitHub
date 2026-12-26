@@ -1408,7 +1408,7 @@ skill_loop_start(cmd, false)</script>
       <Script isActive="yes" isFolder="no">
         <name>Icesus function key loadouts</name>
         <packageName />
-        <script src="keys.lua" />
+        <script src="keys.lua key-editor.lua" />
         <eventHandlerList />
       </Script>
     </ScriptGroup>
