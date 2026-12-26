@@ -258,7 +258,9 @@ Use the number pad for movement. Hold **Ctrl** with a direction to request road 
 
 This walkthrough builds two shortcuts beside your EXP gauge. **F11 Modules** lists the components in IcesusUI. **F12 Status** shows your session EXP followed by your effects. Both shortcuts use local reports, so you can try them without sending anything to the game.
 
-**Click a label on the bar to edit it. Press the physical key to run it.** F1 stays reserved for Momentum. You can assign F2 through F12.
+<a href="docs/screenshots/keys-custom-bar.png"><img src="docs/screenshots/keys-custom-bar.png" width="483" alt="The finished Mudlet key bar showing F1 Momentum, F11 Modules and F12 Status"></a>
+
+**In Mudlet, click a label on the bar to edit it. Press the physical key to run it.** F1 stays reserved for Momentum. You can assign F2 through F12.
 
 #### Choose your layout
 
@@ -266,11 +268,15 @@ This walkthrough builds two shortcuts beside your EXP gauge. **F11 Modules** lis
 2. Click **Custom** at the top. The active layout appears in green. Custom starts empty and keeps its own shortcuts, so your **Gaesati** and **Scion** settings stay intact.
 3. Check that F11 and F12 say **Unassigned**. If you already use either key here or elsewhere in Mudlet, pick another free key for that example.
 
+[![Clickable function key menu with Custom selected in green and F2 through F12 unassigned](docs/screenshots/keys-custom-menu.png)](docs/screenshots/keys-custom-menu.png)
+
 #### Give F11 a single command
 
 1. Click **F11** in the menu, then **Label**. Mudlet fills in `fkeys label` and a space. Type just `Modules` and press **Enter**.
 2. Click **Add command**. Type `iui modules` after the prepared text and press **Enter**. The complete line reads `fkeys action 1 iui modules`.
-3. Check the preview and click **Save**. You should see **F11 Modules** on the bar. Press **F11** once to see one list of included components.
+3. Check that the preview says **F11 Modules** and the first command is `iui modules`. Click **Save**. Press **F11** once to see one list of included components.
+
+[![F11 editor with the Modules label, one iui modules command and the green Save link](docs/screenshots/keys-f11-modules.png)](docs/screenshots/keys-f11-modules.png)
 
 #### Give F12 two commands
 
@@ -282,7 +288,15 @@ Click **F12** in the menu. Follow these rows in order, pressing **Enter** after 
 | **Add command** | `iui xp` | `fkeys action 1 iui xp` |
 | **Add command** again | `iui effects` | `fkeys action 2 iui effects` |
 
-Click **Save** after both commands appear in the editor. Press **F12** once. You should see one **[EXP]** report followed by one **[Effects]** report. Hover over **F12 Status** to review the sequence, even when a narrow window shortens the label.
+Before saving, check that **Edit 1** shows `iui xp` and **Edit 2** shows `iui effects`.
+
+[![F12 Status preview with iui xp on the first row and iui effects on the second, each with Edit and Remove links](docs/screenshots/keys-f12-status.png)](docs/screenshots/keys-f12-status.png)
+
+Click **Save**. The menu now lists both shortcuts. The arrow between the F12 commands shows their running order.
+
+[![Saved F11 Modules and F12 Status shortcuts with an arrow from iui xp to iui effects](docs/screenshots/keys-saved-commands.png)](docs/screenshots/keys-saved-commands.png)
+
+Press **F12** once. You should see one **[EXP]** report followed by one **[Effects]** report. Hover over **F12 Status** on the bar to review the sequence, even when a narrow window shortens the label.
 
 Use a separate **Add command** step for each game command or Mudlet alias. Steps run in order without waiting for replies. Putting a command separator in the input line can cause Mudlet to send the next command while you're still editing.
 
