@@ -17,7 +17,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 | Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
 | Create, edit, walk or delete a saved run | [Run planner walkthrough](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
-| Save a combat command and repeat it | [Loop shortcuts](#loop-shortcuts) |
+| Save, edit or stop a repeating combat command | [Looper walkthrough](#loop-shortcuts) |
 | Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
 | Build a custom F2–F12 bar or check movement keys | [Key editor walkthrough](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
 | Check map writes, speed or memory | [Performance](#performance) · [Backups and troubleshooting](#backups-and-troubleshooting) |
@@ -39,7 +39,7 @@ This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses 
 
 Type `iui` or `iui help`. Try opening **Runs** and clicking the yellow `irun new NAME` example. Mudlet fills in `irun new` followed by a space. Type `Forest` and press **Enter** to create the run, or clear the line to cancel.
 
-- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs. **Open key editor** shows your F2–F12 shortcuts. **Open looper** lists saved combat commands.
+- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs. **Open key editor** shows your F2–F12 shortcuts. **[Open looper](#loop-shortcuts)** lists saved combat commands.
 - **Yellow examples** replace whatever is in your command line. Edit the text before pressing **Enter**. Words like `NAME` and `TARGET` stand for your own text.
 - **White notes** explain features that work automatically or through buttons.
 
@@ -272,13 +272,69 @@ Type `iui xp` to check awards, elapsed time and earned experience. EXP per hour 
 
 ### Loop shortcuts
 
-Type `loops` or click **Open looper** in `iui help`. Each shortcut stores **one game command**. The looper repeats that same command at combat openings. It cannot rotate between skills or spells.
+The looper repeats **one game command** each time you have an opening in combat. You can save several shortcuts, but only one runs at a time. The looper cannot rotate between skills or spells.
 
-1. Click **+ Add command**. Mudlet fills in `loops add `. Type `rush use shield rush` and press **Enter**. The full line reads `loops add rush use shield rush`. Saving sends nothing to the game.
-2. Check the command under **Start rush**. When you're ready, click **Start rush** or type `loops rush`. **Starting sends the command immediately.**
-3. Click **Stop** or type `loopstop` before choosing another shortcut. **Save last** lets you name the last loop command without repeating it.
+The screenshots show a simulated loop called `rush`. You can follow along through the edit step without sending anything to Icesus.
 
-Use a short, one-word name. Enter the full command you would send to Icesus, such as `use shield rush`. Mudlet aliases and command chains aren't expanded. Avoid command separators when typing because Mudlet can split a line before it reaches the editor.
+#### Open the looper
+
+Type `iui help` and click **Open looper** beside **Open key editor**. You can also type `loops` directly. Keep the **s** on the end. Typing `loop` can start your last skill again.
+
+[![The top of iui help with Open looper to the right of Open key editor](docs/screenshots/loops-index.png)](docs/screenshots/loops-index.png)
+
+#### Add a shortcut
+
+Choose an unused one-word name starting with a letter. If you already have a shortcut called `rush`, use a different name throughout the example.
+
+[![Empty Loop shortcuts menu with the yellow + Add command link and a shield rush example](docs/screenshots/loops-add.png)](docs/screenshots/loops-add.png)
+
+1. Click the yellow **+ Add command** link. Mudlet fills in `loops add` and a space.
+2. Type just `rush use shield rush`. The first word, `rush`, names the shortcut. The rest, `use shield rush`, is the command you would send to Icesus.
+3. Check that the full line reads `loops add rush use shield rush`, then press **Enter**. Look for **Saved rush** and the command under **Start rush**.
+
+Use a full game command, since the looper doesn't expand Mudlet aliases. Avoid command separators when typing. Mudlet can send text after a separator before you save.
+
+#### Edit the target
+
+Click **Edit rush**. Mudlet puts `loops edit rush use shield rush` on the command line.
+
+[![Saved rush shortcut showing use shield rush and the prompt to edit the command and press Enter](docs/screenshots/loops-edit.png)](docs/screenshots/loops-edit.png)
+
+Add a space and `at orc` at the end so the line reads `loops edit rush use shield rush at orc`. Press **Enter** and check that the saved command now ends in `at orc`.
+
+Use the newest menu after each change. If an older link has expired, type `loops` to reopen your list.
+
+#### Start and stop a loop
+
+> **Start sends the command immediately.** Check the skill and target first. If you're just setting up shortcuts, skip this step. Stop any active loop before choosing another.
+
+When you're ready, click **Start rush** once or type `loops rush`. The **Looping** message shows the exact command. You can click **Stop** right there.
+
+[![Updated rush shortcut targeting an orc, followed by the Looping message and the Stop and Open looper links](docs/screenshots/loops-start.png)](docs/screenshots/loops-start.png)
+
+To check what's running, click **Open looper** or type `loops`. Look for **Active** and the red **Stop** link beside **Help**. Click **Stop** or type `loopstop` to end the current loop.
+
+[![Running loop with Active showing use shield rush at orc and a red Stop link beside Help](docs/screenshots/loops-active.png)](docs/screenshots/loops-active.png)
+
+#### Save the last command
+
+After you click **Stop**, look for **Loop stopped**. The menu now shows **Last** in place of **Active**. If you used `loopstop`, type `loops` to see the menu again.
+
+[![Stopped loop showing Last, the yellow Save last link and the prompt to type a shortcut name](docs/screenshots/loops-stopped.png)](docs/screenshots/loops-stopped.png)
+
+**Save last** appears once you have a previous loop command. To save it under a new name, click **Save last**, type just `opener` and press **Enter**. The full line is `loops save opener`. This keeps `rush` and adds `opener` without starting either one.
+
+#### Delete a shortcut
+
+Click **Delete rush**. Check the name and command in the prompt. Choose **Cancel** to keep it or **Confirm delete** to remove just `rush`. In this example, `opener` stays in the list.
+
+[![Saved opener and rush shortcuts with a prompt to delete rush, plus Cancel and Confirm delete links](docs/screenshots/loops-delete.png)](docs/screenshots/loops-delete.png)
+
+Editing or deleting a shortcut leaves the active and last commands alone. A new attack can restart the last command even after you stop. See [Repeating skills](#repeating-skills) to turn off automatic restarts.
+
+#### Looper commands
+
+Your saved shortcuts stay in your Mudlet profile across restarts. Click **Help** in the menu for a quick reference.
 
 | Click | Type | Result |
 | --- | --- | --- |
@@ -287,12 +343,10 @@ Use a short, one-word name. Enter the full command you would send to Icesus, suc
 | **Save last** | `loops save opener` | Save the last loop command under a new name |
 | **Edit rush** | `loops edit rush use shield rush at orc` | Change the saved command without starting it |
 | **Start rush** | `loops rush` | Start repeating the saved command |
-| **Stop** | `loops stop` or `loopstop` | Stop the active loop |
+| **Stop** | `loops stop` or `loopstop` | Stop the active loop. `loops stop` also reopens the menu |
 | **Delete rush** | `loops delete rush` | Review the shortcut before removing it |
 | **Confirm delete** or **Cancel** | `loops confirm rush` or `loops cancel` | Remove the reviewed shortcut or keep it |
 | **Help** | `loops help` or `iui help loops` | Read the command reference |
-
-Editing or deleting a shortcut leaves the current and last loop commands alone. Your shortcuts stay in your Mudlet profile across restarts.
 
 ### Repeating skills
 

@@ -50,7 +50,7 @@ The number pad handles movement. Ctrl plus a direction requests road walking. F1
 | F10 | — | Putrefy |
 | F11 | — | Bat Form |
 
-Open [Loop shortcuts](../README.md#loop-shortcuts) with `loops` or the **Open looper** link in `iui help`. Save one command with `loops add rush use shield rush`. Click **Start rush** or type `loops rush` to send it immediately and repeat just that command. Use `loopstop` before switching.
+Type `loops` or click **Open looper** in `iui help`. [Follow the illustrated looper walkthrough](../README.md#loop-shortcuts) to save, edit, start, stop and delete a shortcut. **Start** sends the command immediately and repeats only that command. Use `loopstop` before switching.
 
 Use `iui help skills` for skill aliases. The skill loop can reuse the last skill when an attack begins. To disable this behaviour, open Mudlet's trigger editor and disable **skill-loop auto-start on new attack**. Mastery comparisons stay local. `masteryreset` clears the saved baselines.
 
