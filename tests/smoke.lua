@@ -22,6 +22,15 @@ function clearCmdLine() input="" end
 function appendCmdLine(s) input=input..s;appends=appends+1 end
 function send() error("unexpected game command") end
 startRuns()
+-- A single keypad press uses the same local command after a planner reload.
+for i=1,2 do
+  local calls=0
+  icesusRuns.command=function(cmd) assert(cmd=="next");calls=calls+1 end
+  input="draft"
+  keypadNext()
+  assert(calls==1 and input=="draft")
+  startRuns()
+end
 for _,size in ipairs({60,100}) do
   width=size
   links,input,appends={},"draft",0

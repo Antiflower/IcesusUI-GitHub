@@ -41,6 +41,9 @@ def main():
     assert len({n.findtext("name") for group in doc for n in group}) == 14
     assert len(doc.findall(".//Alias[name='Icesus run commands']")) == 1
     assert len(doc.findall(".//Alias[name='IcesusUI.Alias']")) == 1
+    slash, = [key for key in doc.iter("Key") if key.findtext("keyCode") == "47"]
+    assert slash.get("isActive") == "yes" and slash.findtext("keyModifier") == "536870912"
+    assert not slash.findtext("command")
     lua = library()
     state = lua.luaL_newstate()
 
@@ -58,6 +61,7 @@ def main():
         for node in scripts:
             run(node.findtext("name"), node.findtext("script"), False)
         print(f"Compiled {len(scripts)} Lua scripts in the installer.")
+        run("Numpad /", "function keypadNext()\n" + slash.findtext("script") + "\nend")
         for name, kind, fn in [("IcesusUI.Alias", "Alias", "showHelp"),
                                ("Icesus run manager", "Script", "startRuns"),
                                ("Mastery Changes", "Script", "startMastery"),

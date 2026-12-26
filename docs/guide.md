@@ -20,7 +20,7 @@ If another updater manages old standalone copies, turn off those updates before 
 1. At a mapped room, open `iui help` and click **Open run planner**. Click **+ New run**, type a name and press Enter.
 2. Click **Mark here** to save the room's map name. To use a different name, choose **Mark with label** instead. Walk to the next room and repeat.
 3. **Edit** beside a stop lets you rename, reorder or remove it. Reordering preserves the destination. Removing a stop resets the run to stop 1.
-4. **Set next**, **Skip** and **Reset** change the selected stop without moving. **Travel next** walks to one stop and pauses. If you are already there, the planner advances without walking. After the last stop, the first becomes next again.
+4. **Set next**, **Skip** and **Reset** change the selected stop without moving. Press **Numpad /**, type `irun next` or click **Travel next** to walk to one stop and pause. If you are already there, the planner advances without walking. After the last stop, the first becomes next again.
 5. **Stop** cancels the trip and keeps the destination selected. **Delete run** shows the run name and stop count. Choose **Cancel** or **Confirm delete**.
 
 Use the newest menu after editing or travelling. Old links can expire when the run changes. See `iui help runs` for the keyboard commands.

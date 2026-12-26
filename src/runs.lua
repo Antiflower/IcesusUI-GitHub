@@ -340,7 +340,8 @@ irun list | irun load NAME | irun show
 irun label NUMBER TEXT   - rename a stop
 irun move FROM TO   - reorder stops by number
 irun select NUMBER   - choose the next stop without moving
-irun next   - travel to one stop, wrapping after the last
+irun next   - Numpad / walks to one stop and pauses
+              After the last stop, the next press starts at stop 1.
 irun stop   - cancel this run's travel
 irun skip | irun reset   - advance or rewind without moving
 irun remove NUMBER   - remove a stop and rewind

@@ -180,17 +180,19 @@ Click **Edit** beside **2. Forest path**, then **Rename**. Type just `North trai
 
 #### Walk a saved run
 
+With a run selected, **press `/` on the number pad** to walk to the next stop and pause. Press it again when you're ready to continue. Each press does the same thing as typing `irun next` or clicking **Travel next**. The regular `/` key still types a slash.
+
 To return to a run later, click **Saved runs** and choose **Open** beside its name. **Current** returns to the active run. For this example, stay in the second room and click **Reset**. The orange **Next** arrow should point to stop 1, **Village gate**. **Reset**, **Skip** and **Set next** only change the selection.
 
 [![The renamed North trail at stop 2, the orange Next arrow at Village gate and the green Travel next link](docs/screenshots/runs-walk.png)](docs/screenshots/runs-walk.png)
 
-> **Travel next starts walking immediately.** Finish any `gt ow` trip or cancel it with `gt stop` first. Mixing the two can send duplicate moves.
+> **Numpad / and Travel next start walking immediately.** Finish any `gt ow` trip or cancel it with `gt stop` first. Mixing the two can send duplicate moves.
 
-Click **Travel next** once. While **Travelling** is visible, **Stop** cancels the walk and keeps the destination selected. On arrival, look for **Paused**. Here the planner reached **Village gate** and is waiting for you to continue to **North trail**.
+Press **Numpad /** once or click **Travel next**. To cancel the walk and keep the destination selected, type `irun stop` or click **Stop** in the planner. On arrival, look for **Paused**. Here the planner reached **Village gate** and is waiting for you to continue to **North trail**.
 
 [![Travel to Village gate with a red Stop link, followed by the Paused message for North trail and the Open runs link](docs/screenshots/runs-pause.png)](docs/screenshots/runs-pause.png)
 
-Click **Open runs**, check **Next**, then click **Travel next** when you're ready for stop 2. After the last stop, the planner selects stop 1 again and waits. If you're already at the selected stop, **Travel next** advances the selection without walking.
+When you're ready for stop 2, press **Numpad /** again. You can also click **Open runs**, check **Next**, then click **Travel next**. After the last stop, the planner selects stop 1 again and waits. If you're already at the selected stop, the same command advances the selection without walking.
 
 #### Delete a saved run
 
@@ -223,7 +225,7 @@ Choose **Cancel** to keep the run or **Confirm delete** to remove the entire run
 | `irun select NUMBER` | Pick the next stop without walking |
 | `irun skip` | Advance the selection without walking |
 | `irun reset` | Select stop 1 without walking |
-| `irun next` | Walk to one stop and pause |
+| `irun next` | Walk to one stop and pause. Shortcut **Numpad /** |
 | `irun stop` | Cancel this trip and keep the destination |
 
 </details>
@@ -283,7 +285,7 @@ To enable a disabled shortcut, open **Aliases** in Mudlet's script editor, expan
 
 ### Movement and function keys
 
-Use the number pad for movement. Hold **Ctrl** with a direction to request road walking. **5** looks, **−** goes up and **+** goes down.
+Use the number pad for movement. Hold **Ctrl** with a direction to request road walking. **5** looks, **−** goes up and **+** goes down. **Numpad /** [walks a saved run](#walk-a-saved-run) one stop at a time.
 
 ```text
 7 NW     8 N     9 NE

@@ -1603,6 +1603,14 @@ skill_loop_start(cmd, false)</script>
         <keyCode>43</keyCode>
         <keyModifier>536870912</keyModifier>
       </Key>
+      <Key isActive="yes" isFolder="no">
+        <name>Icesus Runs - next stop</name>
+        <packageName />
+        <script>icesusRuns.command("next")</script>
+        <command />
+        <keyCode>47</keyCode>
+        <keyModifier>536870912</keyModifier>
+      </Key>
     </KeyGroup>
     <KeyGroup isActive="yes" isFolder="yes">
       <name>Momentum Keybutton</name>

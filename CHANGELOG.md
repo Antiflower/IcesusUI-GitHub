@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.19.0
+
+- Press **Numpad /** to walk to the next stop on a saved run and pause, just like `irun next`. The regular slash key stays available for typing.
+
 ## 0.18.0
 
 - Open the clickable F2–F12 editor from `iui help`, `iui keys`, `fkeys` or a label on the bar. F1 remains Momentum.
