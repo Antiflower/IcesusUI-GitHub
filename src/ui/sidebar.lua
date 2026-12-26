@@ -6,6 +6,51 @@ local function position(widget,x,y,w,h)
   end
   place(widget,x,y,w,h)
 end
+-- The core writes a separate point size into the level, race and guild span.
+-- Fit each new identity update without changing the underlying HUD settings.
+local function compactFonts(h)
+  if S.restoreFonts then return end
+  local id,carry=h.identityLabel,h.carryLabel
+  local identitySize,carrySize=id.fontSize,carry.fontSize
+  local original,ownEcho=id.echo,rawget(id,"echo")
+  local full=id.message
+  local function render(self,text,...)
+    full=text or full
+    local small=full and full:gsub("font%-size:%s*[%d.]+pt","font-size:11pt")
+    return original(self,small,...)
+  end
+  S.restoreFonts=function(same)
+    if id.echo==render then
+      id.echo=ownEcho
+      if same then
+        id.message=full
+        id:setFontSize(identitySize)
+      end
+    end
+    if same then carry:setFontSize(carrySize) end
+  end
+  id.echo=render
+  id:setFontSize(math.min(12,identitySize))
+  carry:setFontSize(math.min(10,carrySize))
+end
+local function banner(h,p,L)
+  local id,carry=h.identityLabel,h.carryLabel
+  local slim=id and carry and id.fontSize and carry.fontSize and L.T>=68
+  p.bannerHeight=slim and 68 or L.T
+  position(h.banner,0,0,p.x,p.bannerHeight)
+  position(h.bannerBg,0,0,"100%",p.bannerHeight)
+  local width=math.min(icesus.config.expMaxW or 720,math.max(200,p.x-390))
+  if slim then
+    compactFonts(h)
+    position(id,id.x,1,id.width,22)
+    position(carry,carry.x,1,carry.width,22)
+    -- Center the thinner gauge beside two full-size rows of function keys.
+    p.keyY,p.keyHeight=24,42
+    position(h.expGauge,16,32,width,24)
+  else
+    position(h.expGauge,16,46,width,32)
+  end
+end
 local function partyPanel()
   local p=partyinfo
   if p and p.config.mode~="floating" and p.hud and p.state.inParty and p.cells then
@@ -62,6 +107,7 @@ end
 function S.release()
   if not S.plan then return end
   local same=icesus and icesus.hud==S.hud
+  if S.restoreFonts then S.restoreFonts(same);S.restoreFonts=nil end
   C.release()
   S.plan,S.key,S.title,S.info=nil,nil,nil,false
   S.atlas.hide()
@@ -77,6 +123,7 @@ function S.release()
   if same then
     setBorderRight(S.right)
     for obj,rect in pairs(S.original) do place(obj,unpack(rect)) end
+    if scion_keybar and scion_keybar.schedule then scion_keybar.schedule() end
     local p=partyinfo
     if p and p.hud and p.config.mode~="floating" then
       p.reposition()
@@ -117,14 +164,13 @@ function S.arrange(h,L,w,height)
   end
   S.plan=p
   if getBorderRight()~=p.width then setBorderRight(p.width) end
-  position(h.banner,0,0,p.x,L.T)
-  position(h.expGauge,16,46,math.min(icesus.config.expMaxW or 720,math.max(200,p.x-390)),32)
+  banner(h,p,L)
   bottom(h,p,L)
   formation(p,panel)
   combat(h,p)
   toolbar(p)
   if scion_keybar and scion_keybar.schedule then scion_keybar.schedule() end
-  return p.width
+  return p.width,p.bannerHeight
 end
 -- Detect the existing packages moving their own widgets after a party event.
 -- Skip the expensive grid layout on ordinary vitals packets.
@@ -138,7 +184,7 @@ function S.check()
   local panel=partyPanel()
   if not icesus or icesus.hud~=h or (panel~=nil)~=(p.party>0)
     or (panel and (panel.get_y()~=p.map or panel.get_x()~=p.x))
-    or h.right.get_y()~=p.y or h.banner.get_width()~=p.x then
+    or h.right.get_y()~=p.y or h.banner.get_width()~=p.x or h.banner.get_height()~=p.bannerHeight then
     U.apply()
   elseif h.bottom.get_width()~=p.x-(icesus.state.guild.stripW or 0) then
     bottom(h,p,icesus.hudLayout())

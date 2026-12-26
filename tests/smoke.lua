@@ -271,7 +271,8 @@ icesus={palette={bgPanel="#000",border="#555",text="#fff",ice="#abc"},
   hud={expGauge={get_x=function() return 0 end,get_width=function() return 400 end,get_y=function() return 50 end},
     banner={get_x=function() return 0 end,get_width=function() return w end,get_height=function() return 100 end}}}
 Geyser={Label={new=function()
-  return {move=noop,resize=noop,setStyleSheet=noop,delete=noop,
+  return {move=function(self,x,y) self.y=y end,resize=function(self,w,h) self.h=h end,
+    setStyleSheet=noop,delete=noop,
     setClickCallback=function(self,cb) self.click=cb end,
     echo=function(self,s) self.html=s end,
     show=function(self) self.visible=true end,hide=function(self) self.visible=false end,
@@ -289,6 +290,14 @@ bar.labels[2].click()
 assert(links["[Replace action]"] and #sent==0)
 keys("custom");bar.layout()
 assert(bar.labels[2].tip:find("F2 Action 2"))
+-- The slim XP row must still fit both rows of shortcuts.
+IcesusUI={sidebar={hud=icesus.hud,plan={keyY=24,keyHeight=42}}}
+icesus.hud.banner.get_height=function() return 68 end
+icesus.hud.expGauge.get_y=function() return 32 end
+bar.layout()
+assert(bar.labels[1].y==24 and bar.labels[1].h==18)
+local lastKey=bar.labels[#bar.entries]
+assert(lastKey.visible and lastKey.y==45 and lastKey.y+lastKey.h<68)
 w=800
 keys("gaesati");bar.layout()
 assert(not bar.labels[10].visible)

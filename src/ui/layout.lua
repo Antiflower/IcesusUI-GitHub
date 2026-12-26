@@ -1,5 +1,7 @@
 -- The chat strip uses the remaining width after the sidebar is measured.
-function U.plan(L,width,height,font,mode)
+function U.plan(L,width,height,font,mode,bannerHeight)
+  -- Keep chat size and automatic compact mode independent of header savings.
+  local y=bannerHeight or L.T
   local w,room=width-L.R,height-L.T-L.B
   if w<620 or room<410 then return end
   local compact=mode=="compact" or room<570
@@ -7,7 +9,7 @@ function U.plan(L,width,height,font,mode)
   local body=math.min(lines*math.ceil(font*1.7)+4,math.floor(room*0.22))
   local bar=30
   local tab=math.min(151,math.floor((w-94)/#U.tabs))
-  return {x=L.stripX,y=L.T,w=w,bar=bar,tab=tab,body=body,top=L.T+bar+body,
+  return {x=L.stripX,y=y,w=w,bar=bar,tab=tab,body=body,top=y+bar+body,
     compact=compact,forced=room<570}
 end
 local function cancelReset()
@@ -115,10 +117,10 @@ local function layout()
   pauseWide()
   local L=icesus.hudLayout()
   local w,height=getMainWindowSize()
-  local sidebarWidth=S.arrange(h,L,w,height)
+  local sidebarWidth,bannerHeight=S.arrange(h,L,w,height)
   if sidebarWidth then L.R=sidebarWidth end
   local font=h.channels:getFontSize()
-  local p=U.plan(L,w,height,font,U.mode)
+  local p=U.plan(L,w,height,font,U.mode,bannerHeight)
   if not p then release();return end
   local c=h.channels
   local fresh=not U.saved

@@ -6,9 +6,9 @@ IcesusUI is a community interface for [Icesus](https://icesus.org/) in [Mudlet](
 
 One installer brings together 14 components. The **official Icesus package** supplies the core interface, map and game updates. Install it first and keep it enabled.
 
-[![IcesusUI in Mudlet with chat above the game console, a map and party formation on the right, and resource bars below](docs/screenshots/icesusui-overview.png)](docs/screenshots/icesusui-overview.png)
+[![IcesusUI in Mudlet with a slim character header, EXP bar and shortcuts above party chat, the clickable help menu in the main console, and the map, party and combat panels on the right](docs/screenshots/icesusui-overview.png)](docs/screenshots/icesusui-overview.png)
 
-*Select any screenshot to see it at full size. F2 starts empty. [Build your own shortcuts](#custom-function-keys) to add labels like those in the screenshot.*
+*Select the screenshot to see it at full size. The Party tab shows sample messages. Type `iui help` to open the menu shown here or [set up your own shortcuts](#custom-function-keys) starting with the empty F2 slot.*
 
 | What would you like to do? | Start here |
 | --- | --- |
@@ -47,7 +47,9 @@ Try `iui help map` for one topic, `iui help find party` to search commands and d
 
 ## Layout and chat
 
-The chat strip sits above the main console. The right side brings together the map, exits, party, combat and session information. Use `iui compact` for a shorter chat strip or `iui full` for more lines. The layout also adapts to smaller windows.
+The smaller character text and 25% thinner EXP bar move chat up by 24 pixels in the layout shown above. That gives the game console room for one more line at this font size while keeping both rows of shortcuts and all five chat lines visible.
+
+Use `iui compact` for a shorter chat strip or `iui full` for more lines. The right side brings together the map, exits, party, combat and session information. The layout also adapts to smaller windows.
 
 | Tab | Command | What appears there |
 | --- | --- | --- |

@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.21.0
+
+- The character header now uses smaller text and a 25% thinner EXP bar. With the sidebar open, chat moves up 24 pixels in both full and compact layouts, leaving more room for game text.
+- Both rows of function keys keep their original height. Use `iui off` to restore the standard Icesus header.
+
 ## 0.20.0
 
 - Type `loops` or click **Open looper** in `iui help` to save, edit and start individual combat commands. Each shortcut repeats one command. Stop the current loop before starting another.

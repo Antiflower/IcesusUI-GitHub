@@ -68,6 +68,9 @@ function K.layout()
   end
   local width=right-x-10
   local height=hud.banner:get_height()-y-6
+  local sidebar=IcesusUI and IcesusUI.sidebar
+  local plan=sidebar and sidebar.hud==hud and sidebar.plan
+  if plan and plan.keyY then y,height=plan.keyY,plan.keyHeight end
   if width<180 or height<36 then
     for _,label in ipairs(K.labels or {}) do label:hide() end
     return
