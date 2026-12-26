@@ -15,7 +15,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 | Find a command or make more room for game text | [Clickable help](#clickable-help) · [Layout and chat](#layout-and-chat) |
 | Read the map or check your progress | [Map and exploration](#map-and-exploration) · [Grey and coloured terrain](#grey-and-coloured-terrain) |
 | Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
-| Save, edit or walk a route | [Run planner](#run-planner) |
+| Create, edit, walk or delete a saved run | [Run planner walkthrough](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
 | Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
 | Build a custom F2–F12 bar or check movement keys | [Key editor walkthrough](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
@@ -155,15 +155,52 @@ A run is an ordered list of mapped rooms. The planner saves your stops automatic
 
 ### Try a two-stop run
 
-1. Stand in a familiar mapped room. Type `irun` or click **Open run planner** in `iui help`.
-2. Click **+ New run**, type a name and press **Enter**. If you already created a run in the help example, select it instead.
-3. Click **Mark here** to save this room. Walk to a nearby room with a known way back. Choose **Mark with label**, type a label and press **Enter**.
-4. Click **Reset** to select stop 1. Check the highlighted **Next** destination. So far, only your own manual walk has moved you.
-5. Click **Travel next** to walk back to stop 1. The planner pauses there with stop 2 selected. Click **Travel next** again to visit stop 2. After the last stop, the selection returns to stop 1.
+The screenshots use a demo run called `forest` with simulated travel. To follow along in Icesus, pick two nearby mapped rooms you can safely walk between in both directions. Use the newest menu after each change because older links can expire.
 
-**Planner buttons can act immediately.** If you're already at the selected stop, **Travel next** advances the selection without walking. **Stop** cancels the trip and keeps the destination selected for another attempt.
+#### Create a run
 
-Choose **Edit** beside a stop to rename it, move it up or down, or review its removal. **Set next** picks a destination without walking. To delete the whole run, open **Saved runs** and choose **Delete run**. Check the name and stop count, then choose **Cancel** or **Confirm delete**. Use the newest menu after each change because older links can expire.
+Type `irun` or click **Open run planner** in `iui help`. Click **+ New run**. Mudlet fills in `irun new` and a space. Type just `forest` and press **Enter**. If you already created it in the help example, open that run instead.
+
+[![Empty Saved runs menu with the yellow + New run link and instructions for saving the first room](docs/screenshots/runs-new.png)](docs/screenshots/runs-new.png)
+
+#### Mark two stops
+
+1. In your first room, click **Mark here** once. The planner saves the room's map name and number, shown here as `Village gate (#101)`.
+2. Walk to the second room yourself. Click **Mark with label**, type `Forest path` after the prepared text and press **Enter**. The planner saves this label for stop 2.
+
+[![New forest run with no stops yet and the Mark here and Mark with label links](docs/screenshots/runs-mark.png)](docs/screenshots/runs-mark.png)
+
+#### Edit a stop
+
+Click **Edit** beside **2. Forest path**, then **Rename**. Type just `North trail` so the full line reads `irun label 2 North trail`. Press **Enter**, check that stop 2 now reads **North trail** and click **Done**.
+
+[![Stop 2 expanded under Forest path with Rename, Up, Remove and Done links](docs/screenshots/runs-edit.png)](docs/screenshots/runs-edit.png)
+
+**Up** and **Down** change the order while keeping the same destination selected. **Remove** asks you to confirm removal of just that stop and resets the selection to stop 1. **Rename run** changes the name of the whole route.
+
+#### Walk a saved run
+
+To return to a run later, click **Saved runs** and choose **Open** beside its name. **Current** returns to the active run. For this example, stay in the second room and click **Reset**. The orange **Next** arrow should point to stop 1, **Village gate**. **Reset**, **Skip** and **Set next** only change the selection.
+
+[![The renamed North trail at stop 2, the orange Next arrow at Village gate and the green Travel next link](docs/screenshots/runs-walk.png)](docs/screenshots/runs-walk.png)
+
+> **Travel next starts walking immediately.** Finish any `gt ow` trip or cancel it with `gt stop` first. Mixing the two can send duplicate moves.
+
+Click **Travel next** once. While **Travelling** is visible, **Stop** cancels the walk and keeps the destination selected. On arrival, look for **Paused**. Here the planner reached **Village gate** and is waiting for you to continue to **North trail**.
+
+[![Travel to Village gate with a red Stop link, followed by the Paused message for North trail and the Open runs link](docs/screenshots/runs-pause.png)](docs/screenshots/runs-pause.png)
+
+Click **Open runs**, check **Next**, then click **Travel next** when you're ready for stop 2. After the last stop, the planner selects stop 1 again and waits. If you're already at the selected stop, **Travel next** advances the selection without walking.
+
+#### Delete a saved run
+
+Once travel has stopped, open **Saved runs** and click **Delete run** beside the run you want to remove. Check both the name and the stop count. The example below shows `forest` with **2 stops**.
+
+[![Saved runs lists forest with two stops and Delete run, followed by the confirmation with Cancel and Confirm delete](docs/screenshots/runs-delete.png)](docs/screenshots/runs-delete.png)
+
+Choose **Cancel** to keep the run or **Confirm delete** to remove the entire run and all its stops.
+
+### Run commands
 
 <details>
 <summary>All 18 run commands, also available in iui help runs</summary>

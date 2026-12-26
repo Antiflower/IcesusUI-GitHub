@@ -15,6 +15,8 @@ If another updater manages old standalone copies, turn off those updates before 
 
 ## Save a short run
 
+[Follow the illustrated run planner walkthrough](../README.md#run-planner) to create, edit, walk and delete a two-stop run.
+
 1. At a mapped room, open `iui help` and click **Open run planner**. Click **+ New run**, type a name and press Enter.
 2. Click **Mark here** to save the room's map name. To use a different name, choose **Mark with label** instead. Walk to the next room and repeat.
 3. **Edit** beside a stop lets you rename, reorder or remove it. Reordering preserves the destination. Removing a stop resets the run to stop 1.
