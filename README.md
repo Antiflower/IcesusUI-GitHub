@@ -6,10 +6,14 @@ IcesusUI is a community interface for [Icesus](https://icesus.org/) in [Mudlet](
 
 One installer brings together 14 components. The **official Icesus package** supplies the core interface, map and game updates. Install it first and keep it enabled.
 
+[![IcesusUI in Mudlet with chat above the game console, a map and party formation on the right, and resource bars below](docs/screenshots/icesusui-overview.png)](docs/screenshots/icesusui-overview.png)
+
+*Select any screenshot to see it at full size. This profile uses a custom F2 shortcut. The public package leaves F2 free.*
+
 | What would you like to do? | Start here |
 | --- | --- |
 | Find a command or make more room for game text | [Clickable help](#clickable-help) · [Layout and chat](#layout-and-chat) |
-| Read the terrain or check a hidden exit | [Map and exploration](#map-and-exploration) |
+| Read the map or check your progress | [Map and exploration](#map-and-exploration) · [Grey and coloured terrain](#grey-and-coloured-terrain) |
 | Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
 | Save, edit or walk a route | [Run planner](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
@@ -61,7 +65,28 @@ Use `iui off` to return to the core layout and `iui on` to bring the panels back
 
 Start with `iui auto`. Outside, the atlas draws terrain with text characters. Inside, Mudlet shows mapped rooms and their connections. Click the map title to switch views, or choose `iui atlas` or `iui native` directly.
 
-**Grey terrain is unexplored.** The bundled 1600 × 1200 terrain grid shows the shape of the land. Walking onto a square reveals its colour. Panning across it leaves it grey. Roads and bridges appear gold, forests green and waterways blue. A visible path on the terrain grid can still be blocked in the game.
+| Indoor room map | Map data |
+| --- | --- |
+| [![Connected rooms beyond the Village of Highhill with a red player marker](docs/screenshots/indoor-room-map.png)](docs/screenshots/indoor-room-map.png) | [![Map data showing live storage, the current room, indexed rooms, areas and outdoor exploration count](docs/screenshots/map-data.png)](docs/screenshots/map-data.png) |
+| Follow the lines between rooms. **CENTER** returns to your room and **FIT** shows the current floor. | Click **DATA** to see the current room and how many outdoor squares you've explored. Click **MAP** to return. |
+
+### Grey and coloured terrain
+
+Each square on the Outworld map represents one room.
+
+- **Grey means unexplored.** Your profile has no recorded visit to that room. You can still read the ASCII terrain symbols to see what lies ahead.
+- **Coloured means explored.** Walk onto a grey square and the mapper records your visit. The symbol stays the same and gains its terrain colour, which you can see after you move on.
+
+Panning and previewing routes leave your exploration count unchanged.
+
+| Near Highhill | Near the city |
+| --- | --- |
+| [![Outworld near Highhill with a narrow trail of green terrain and gold roads across mostly grey squares](docs/screenshots/outworld-highhill.png)](docs/screenshots/outworld-highhill.png) | [![Outworld near the city with grey terrain on the left, coloured terrain on the right and blue water below the player](docs/screenshots/outworld-city.png)](docs/screenshots/outworld-city.png) |
+| Look along the gold road east of `@`. The grey forest on either side shows where you can still explore. | Compare the grey `p` squares on the left with the green `p` squares on the right. Both show the same terrain, but you've only visited the green ones. |
+
+On explored ground, roads and bridges appear gold, forests green and waterways blue. Pins and route highlights use their own colours even over unexplored terrain. A visible path can still be blocked in the game.
+
+### Atlas symbols and controls
 
 | Atlas symbol | Meaning |
 | --- | --- |
