@@ -1,45 +1,287 @@
 # IcesusUI
 
-**[Download IcesusUI.mpackage](IcesusUI.mpackage?raw=true)** · [Player guide](docs/guide.md) · [Build and test](#build-and-test)
+**[Download IcesusUI.mpackage](IcesusUI.mpackage?raw=true)** · [Install](#install) · [Player guide](docs/guide.md) · [Release notes](CHANGELOG.md) · [Credits](NOTICE.md)
 
-IcesusUI puts your map, party formation, combat status and session experience beside the main [Icesus](https://icesus.org/) console. It runs on top of the official Icesus package for Mudlet. Type `iui help` to browse the controls.
+IcesusUI is a community interface for [Icesus](https://icesus.org/) in [Mudlet](https://www.mudlet.org/). Follow your party's health, read tells and check your next exit while the game scrolls. The map switches between an ASCII view of the Outworld and an indoor room map. Save a favourite route as a series of stops and walk it one stop at a time.
+
+One installer brings together 14 components. The **official Icesus package** supplies the core interface, map and game updates. Install it first and keep it enabled.
+
+| What would you like to do? | Start here |
+| --- | --- |
+| Find a command or make more room for game text | [Clickable help](#clickable-help) · [Layout and chat](#layout-and-chat) |
+| Read the terrain or check a hidden exit | [Map and exploration](#map-and-exploration) |
+| Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
+| Save, edit or walk a route | [Run planner](#run-planner) |
+| Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
+| Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
+| Choose skill shortcuts and movement keys | [Skills and key bindings](#skills-and-key-bindings) |
+| Check map writes, speed or memory | [Performance](#performance) · [Backups and troubleshooting](#backups-and-troubleshooting) |
 
 ## Install
 
-1. **Back up your Mudlet profile**, including its map files. If you are trying this for the first time, a separate Icesus profile works well.
-2. Install the [official Icesus package](https://github.com/Icesus-mud/mudlet-package/releases/latest) first. Keep it installed. IcesusUI uses its map and game status updates.
-3. If you used older standalone add-ons, [check for duplicates](docs/guide.md#upgrading-from-standalone-packages) before continuing.
-4. Download **IcesusUI.mpackage** above. If GitHub shows a file page, use **Download raw file**. In Mudlet, choose **Toolbox → Package Manager → Install** and select the downloaded file.
-5. Reopen the profile, connect and log in. Type `iui help` and then `iui modules`. You should see one help page and 14 included components.
+1. **Back up your profile.** Close the profile and copy its entire folder, including the map. A separate Icesus profile is a good place to try the UI.
+2. Install the [official Icesus package](https://github.com/Icesus-mud/mudlet-package/releases/latest) in Mudlet. If you already use it, keep it installed.
+3. **Upgrading from individual add-ons?** Stop any active travel and skill loops. Remove the [standalone components bundled here](docs/guide.md#upgrading-from-standalone-packages) and disable any updater that would reinstall them. Two active copies can send the same command twice.
+4. Download **[IcesusUI.mpackage](IcesusUI.mpackage?raw=true)**. If GitHub shows the file page, choose **Download raw file**. Keep the filename so the atlas can find its terrain data.
+5. In Mudlet, choose **Toolbox → Package Manager → Install** and select the downloaded file. Reopen the profile, connect and log in.
+6. Type `iui help` in the game command line. You should see one clickable index. Type `iui modules` to see the 14 bundled components.
 
-The installer is the single `.mpackage` file. Keep the filenames and package name as supplied so the atlas can find its terrain file.
+You only need the `.mpackage` file to install IcesusUI. The [build instructions](#build-and-test) are for people changing the source code.
 
-## First steps
+This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses the `lsqlite3` and `yajl` libraries included in that installation. Offline tests covered the Icesus 1.0.23 mapper. A full live session with this public build on a fresh profile still needs verification.
 
-| To do this | Type this |
+## Clickable help
+
+Type `iui` or `iui help`. Try opening **Runs** and clicking the yellow `irun new NAME` example. Mudlet fills in `irun new` followed by a space. Type `Forest` and press **Enter** to create the run, or clear the line to cancel.
+
+- **Blue links** open a topic or another page. **Open run planner** goes straight to your saved runs without starting travel.
+- **Yellow examples** replace whatever is in your command line. Edit the text before pressing **Enter**. Words like `NAME` and `TARGET` stand for your own text.
+- **White notes** explain features that work automatically or through buttons.
+
+Try `iui help map` for one topic, `iui help find party` to search commands and descriptions, or `iui help full` for the entire reference. `iui help help` explains the colours.
+
+## Layout and chat
+
+The chat strip sits above the main console. The right side brings together the map, exits, party, combat and session information. Use `iui compact` for a shorter chat strip or `iui full` for more lines. The layout also adapts to smaller windows.
+
+| Tab | Command | What appears there |
+| --- | --- | --- |
+| All | `iui all` | The combined chat feed |
+| Chat | `iui chat` | Channel conversations |
+| Tells | `iui tells` | Private messages |
+| Party | `iui party` | Party conversation |
+| Reports | `iui reports` | Party reports and local effect alerts |
+| Local | `iui local` | Nearby speech |
+
+Each filtered tab keeps up to 250 messages received while the UI is active this session. While you read **All**, incoming messages can still add unread counts to individual tabs. Your own messages leave those counts unchanged. Select a tab to clear its count.
+
+Use `iui off` to return to the core layout and `iui on` to bring the panels back. Hiding the panels leaves travel and skill loops running.
+
+## Map and exploration
+
+Start with `iui auto`. Outside, the atlas draws terrain with text characters. Inside, Mudlet shows mapped rooms and their connections. Click the map title to switch views, or choose `iui atlas` or `iui native` directly.
+
+**Grey terrain is unexplored.** The bundled 1600 × 1200 terrain grid shows the shape of the land. Walking onto a square reveals its colour. Panning across it leaves it grey. Roads and bridges appear gold, forests green and waterways blue. A visible path on the terrain grid can still be blocked in the game.
+
+| Atlas symbol | Meaning |
 | --- | --- |
-| Open clickable help or search for a command | `iui help` · `iui help find party` |
-| See the run planner and all 18 command examples | `iui help runs` · `irun` |
-| Switch between the ASCII atlas and native room map | `iui atlas` · `iui native` · `iui auto` |
-| Inspect exits or recent movement | `iui exits` · `iui trail` |
-| Look up a destination and preview a route | `gt list NAME` · `gt plan #1` |
-| Review combat, effects or earned experience | `iui fight` · `iui effects` · `iui xp` |
-| Change the layout | `iui compact` · `iui full` · `iui off` · `iui on` |
-| Inspect mapper timing, storage and Lua memory | `iui performance` |
+| `@` | Your current position outdoors |
+| `*` | Last known outdoor position |
+| `+` | Centre of a preview |
+| `?` | Entrance |
+| `L` | Landmark |
+| `X` | Treasure target |
 
-In help, **blue links** open pages and **yellow links** replace the command line with editable text. Press Enter when ready. **Open run planner** takes you straight to saved runs. In the planner, **Travel next** starts walking and pauses at the destination.
+Use **+** and **−** to change the scale. `iui north`, `iui south`, `iui east` and `iui west` scroll the view without moving your character. `iui center` returns to your position. `iui fit` fits the current floor in the room map or restores the usual atlas text size. Click the atlas footer or type `iui pins` to review markers. Use `iui data` to check exploration and storage information.
 
-> **Use one travel command at a time.** Starting `irun` travel and `gt ow` together can send two moves. Finish the trip or stop it with `irun stop` or `gt stop` before switching.
+### Exits and movement history
 
-## Before you play
+Switch between `iui map` and `iui exits`. **Direction** and **Special** show exits reported by the game. **Personal** shows saved exit commands. Check a **Conflict** before relying on a saved link. A starred **Landmark** identifies a place in the area and may be several rooms away.
 
-- **Map storage** — Grey ASCII terrain shows unexplored locations. The atlas is a terrain snapshot. Recorded visits, rooms and exits are saved locally as you explore. Keep the map database and the core map files together when moving profiles.
-- **Combat** — Skill shortcuts can repeat a skill and restart it on a later attack. Use `loopstop` to stop the active loop. Check the [guide](docs/guide.md#skills-and-key-bindings) for key assignments and how to disable automatic restarts.
-- **Compatibility** — Developed with Mudlet 5.1.2 on Windows. The offline mapper tests covered the Icesus 1.0.23 mapper. A full login and play session with this release on a fresh profile remains to be verified. The live map uses the `lsqlite3` and `yajl` libraries provided by the tested Mudlet installation.
+`iui trail` shows your recent movements and their outcomes. The trail keeps up to 200 entries. `iui pause` and `iui resume` control trail recording. `iui cleartrail` clears that history. Pausing the trail leaves your character moving if a trip is underway.
+
+## Travel and treasure
+
+> **Use one travel command at a time.** Running `gt ow` and `irun next` together can send two moves. Finish the trip or use `gt stop` for mapper travel or `irun stop` for a saved run before switching.
+
+### Find an outdoor destination
+
+1. Use `gt list` to see known entrances and outdoor nicknames. Add part of a name to narrow the search, as in `gt list forest`.
+2. Read the results. If the first one is right, type `gt plan #1` to **preview** the route. The atlas highlights the path. The number always refers to your latest search.
+3. When you are ready, `gt ow #1` **starts walking**. Use `gt stop` to cancel.
+
+You can substitute a name or `x,y` coordinates for `#1`. For a road-only route, preview with `gt plan roads #1` and travel with `gt ow roads #1`. The destination must be on a road.
+
+The planner favours known exits and estimates missing connections from terrain. It can try up to four detours around obstacles. Combat or exhaustion can interrupt the trip. Watch the game output as you travel.
+
+### Remember rooms and hidden exits
+
+- **Name a room.** Stand in a mapped room and type `rn home`. Check `rn list`. Later, `rn go home` or `gt home` starts walking back. `gt DEST` also accepts a mapped room name or number. `rn del home` removes the nickname.
+- **Learn an exit.** `hl PHRASE` or `hl DIR PHRASE` sends the actual exit command and records the link when you cross. Use it only when ready to move. Check saved links with `hl list` and `hl check`. Remove one with `hl del PHRASE`.
+- **Flag danger.** `rd` marks the current room, `rd list` shows flagged rooms and `rd del` clears the current flag. The longer forms are `gt danger`, `gt danger list` and `gt safe`.
+
+<details>
+<summary>Advanced mapper controls</summary>
+
+Use `gt help` for the travel reference. Each of these settings accepts `on` or `off`.
+
+| Setting | What it controls |
+| --- | --- |
+| `gt annotate on` | Labels for hidden exits |
+| `gt reroute on` | Substitution of saved exit phrases for directions |
+| `gt planelock on` | Keeping mapped rooms on their floor |
+| `ascii map on` | Terrain symbols on the room map |
+
+Use `gt debug` to inspect a room and `gt trace` to toggle step logging. `gt reweigh` recalculates terrain costs and `gt relayout` repositions the current floor. Back up the map before making broad changes.
+
+</details>
+
+### Solve a treasure map
+
+Examine a tattered paper with `la paper`. A unique match places a gold `X` on the atlas. You stay where you are until you choose to travel.
+
+- `gt treasure show` prints the location. `gt treasure map` displays it on the atlas.
+- `gt treasure retry` tries the match again. `gt treasure clear` forgets the target.
+- `gt plan treasure` previews the route. **`gt treasure` starts walking.** Digging is up to you.
+
+## Run planner
+
+A run is an ordered list of mapped rooms. The planner saves your stops automatically and finds a path to each one when you ask. This works well for a hunting circuit where you want to pause between encounters.
+
+### Try a two-stop run
+
+1. Stand in a familiar mapped room. Type `irun` or click **Open run planner** in `iui help`.
+2. Click **+ New run**, type a name and press **Enter**. If you already created a run in the help example, select it instead.
+3. Click **Mark here** to save this room. Walk to a nearby room with a known way back. Choose **Mark with label**, type a label and press **Enter**.
+4. Click **Reset** to select stop 1. Check the highlighted **Next** destination. So far, only your own manual walk has moved you.
+5. Click **Travel next** to walk back to stop 1. The planner pauses there with stop 2 selected. Click **Travel next** again to visit stop 2. After the last stop, the selection returns to stop 1.
+
+**Planner buttons can act immediately.** If you're already at the selected stop, **Travel next** advances the selection without walking. **Stop** cancels the trip and keeps the destination selected for another attempt.
+
+Choose **Edit** beside a stop to rename it, move it up or down, or review its removal. **Set next** picks a destination without walking. To delete the whole run, open **Saved runs** and choose **Delete run**. Check the name and stop count, then choose **Cancel** or **Confirm delete**. Use the newest menu after each change because older links can expire.
+
+<details>
+<summary>All 18 run commands, also available in iui help runs</summary>
+
+| Command | Action |
+| --- | --- |
+| `irun` | Open the clickable planner |
+| `irun menu` | Reopen the same menu |
+| `irun help` | Read the run commands and travel warnings |
+| `irun list` | List saved runs and stop counts |
+| `irun new NAME` | Create and select a run |
+| `irun load NAME` | Select a saved run at stop 1 |
+| `irun rename NAME` | Rename the selected run |
+| `irun show` | Inspect numbered stops and the next destination |
+| `irun mark` | Append the current room using its map name |
+| `irun mark LABEL` | Append the current room with a custom label |
+| `irun label NUMBER TEXT` | Rename a stop |
+| `irun move FROM TO` | Reorder a stop while keeping the same destination selected |
+| `irun remove NUMBER` | Immediately remove one stop and reset to stop 1 |
+| `irun select NUMBER` | Pick the next stop without walking |
+| `irun skip` | Advance the selection without walking |
+| `irun reset` | Select stop 1 without walking |
+| `irun next` | Walk to one stop and pause |
+| `irun stop` | Cancel this trip and keep the destination |
+
+</details>
+
+## Party formation
+
+The party panel shows a **3 × 3 formation** with the front row at the top. A star marks the leader and your name appears in gold. Each member's health (HP), spell points (SP) and endurance (EP) change colour as reserves fall, from green through yellow and orange to red below 30%.
+
+The panel appears when party data arrives. Type the game command `ps` to refresh positions, roles and vitals. `iui party` opens party **chat**. Use `phelp` for formation controls.
+
+| Command | Result |
+| --- | --- |
+| `party floating` or `party integrated` | Detach the panel or dock it again |
+| `party font 12` | Set the text size from 8 to 24 |
+| `party width 540` and `party height 300` | Request dimensions in pixels. The panel can grow to fit the text |
+| `party clear` | Clear the displayed members while staying in the party |
+
+Party display settings last through a script reload and reset when you restart the profile.
+
+## Combat and effects
+
+During a fight, the encounter panel shows your time in combat, enemies, health bars and wound information. Hover over an enemy for details. **WOUNDED?** means a message suggests a wound and the UI is waiting for confirmation. Click the panel to cycle through pages when there are more enemies than fit.
+
+- `iui fight` shows the current or most recent encounter. One uninterrupted stretch of personal combat can include several kills.
+- `iui fights` lists the last ten completed encounters. Click a kill to see the damage breakdown, contributors, party share and bonus when the game provides them.
+- Damage feedback adds estimates to recognised pain messages. The kill report supplies the recorded breakdown. Cooldown bars update smoothly between game updates.
+
+`iui effects` lists reported effects, karmas and stealth, plus the last 20 endings or removals the UI observed. Run the game's `effects` command periodically to compare beneficial effects with the previous list. Alerts appear locally in the console and **Reports** tab. Some changes are only visible when a fresh update arrives.
+
+## Experience and mastery
+
+Type `iui xp` to check awards, elapsed time and earned experience. EXP per hour appears after the first minute.
+
+**Earned EXP** counts fresh positive awards from the game. A kill report can describe the same reward without adding it twice. **Net EXP** tracks the change in your balance since the session began. If you earn 10,000 EXP and spend 3,000, the panel can show 10,000 earned and +7,000 net.
+
+- `iui resetxp` starts a fresh measurement and keeps recent fights. The panel's **Reset** button does the same after a second click within five seconds.
+- `iui reset` clears session tracking and fight history.
+- Mastery Changes compares complete mastery and tactic tables with your previous readings. `masteryreset` clears those local comparisons. Display each table again to establish a new starting point.
+
+## Skills and key bindings
+
+### Repeating skills
+
+Open `iui help skills` to see the shortcuts. Using an enabled skill shortcut starts a loop. `loop` repeats the last skill and `loop TARGET` changes its target. Use **`loopstop`** or **`bjstop`** to stop the active loop.
+
+> A later attack can restart the last skill automatically. To turn off that behaviour, open Mudlet's trigger editor and disable **skill-loop auto-start on new attack**.
+
+| Shortcut | Skill | Default |
+| --- | --- | --- |
+| `sr` / `sp` | Shield Rush / Shield Punch | Enabled |
+| `ge` / `da` | Gangrenous Eviscerate / Dark Assault | Enabled |
+| `str` | Strike | Enabled |
+| `kick` | Kick | Disabled |
+| `bj` / `bjj` / `bjs` | Blow of Justice, its judgment variant and its sacrifice variant | Disabled |
+
+To enable a disabled shortcut, open **Aliases** in Mudlet's script editor, expand **skill-loop** and enable the entry you want. Check for an existing shortcut with the same name first. The sacrifice variant spends health. For example, `bjs TARGET 10` requests a 10% sacrifice.
+
+### Movement and function keys
+
+Use the number pad for movement. Hold **Ctrl** with a direction to request road walking. **5** looks, **−** goes up and **+** goes down.
+
+```text
+7 NW     8 N     9 NE
+4 W      5 Look  6 E
+1 SW     2 S     3 SE
+```
+
+**F1** uses available combat momentum. IcesusUI leaves **F2** free. Type `fkeys` to check the active layout. Choose `fkeys gaesati` (the default) or `fkeys scion`. The selection is saved in your profile. Hover over the function key labels to see what each key does.
+
+<details>
+<summary>Compare Gaesati and Scion function keys</summary>
+
+| Key | Gaesati | Scion |
+| --- | --- | --- |
+| F3 | Carnage | Soul Rend |
+| F4 | Screech | Fleshcraft |
+| F5 | Gorehowl | Mantle of Darkness |
+| F6 | Terror | Presence of the Dark Master |
+| F7 | Shelter | Blood Frenzy |
+| F8 | Stampede | Cursed Blood |
+| F9 | Bellow | Blood Sacrifice |
+| F10 | — | Putrefy |
+| F11 | — | Bat Form |
+
+Soul Rend and Putrefy select from active combat targets. If the UI needs a shorter name, use `srname ALIAS` for the pending target or `srname ALIAS = DESCRIPTION` with the full creature description while in its room. Use a name without a number so the UI can reuse it.
+
+</details>
+
+## Performance
+
+Type `iui performance` to open the clickable dashboard. Select a page or type its command directly.
+
+| Page | Command | What to look for |
+| --- | --- | --- |
+| Map | `iui performance map` | Room processing, indoor preparation, ASCII drawing times and refresh counts |
+| Database | `iui performance db` | Storage status, file size, pending records and failed writes |
+| Routes | `iui performance routes` | Path search timings and terrain cost updates |
+| Memory | `iui performance memory` | Lua memory across the entire profile, room counts and loaded terrain rows |
+| Reset stats | `iui performance reset` | Clear performance counters only. Your map, runs and session totals stay intact |
+
+To compare two sessions, use the same profile, map view and route. Reset the counters before each walk and check the same pages afterwards. **Profile Lua memory** includes other installed scripts. Mudlet's native map consumes additional memory outside this figure.
+
+## Backups and troubleshooting
+
+The mapper records visits, indoor rooms and exit changes as you explore. There is no routine map save command to run. The public terrain file is a snapshot. Your exploration, nicknames and saved runs live in your own profile.
+
+For a backup, check `iui performance db` for pending writes, then close the profile and copy the whole profile folder. When restoring, take `Icesus.map.dat`, `Icesus.idmap.lua`, `IcesusUI-map.sqlite3` and any database companion files from the **same backup**. Saved runs use `IcesusRuns.lua` and `IcesusRuns.lua.bak`. See [local data and recovery](docs/guide.md#local-data-and-recovery) for other profile files and rollback steps.
+
+| Symptom | First check |
+| --- | --- |
+| A command or key fires twice | Check Package Manager for older [standalone copies](docs/guide.md#upgrading-from-standalone-packages). For extra movement, stop both travel modes before starting another trip. |
+| The map or session panel is waiting for data | Confirm that the official package is active and log in. IcesusUI uses the game's live status feed, called GMCP, for information such as your room and vitals. |
+| The atlas stays on screen indoors | Use `iui auto` to restore automatic switching. Check `iui data` for the current atlas state. |
+| A panel is missing | Enlarge the Mudlet window and try `iui on`. For a party panel, use `ps` while grouped. |
+| A planner link has expired | Type `irun` for a fresh menu and check the selected stop. |
+| Map writes stay pending | Keep the profile open. Check `iui performance db` for storage errors and make sure Mudlet can write to the profile folder. |
 
 ## Build and test
 
-To edit the package, use Python 3.10 or later. Run these commands from the repository root.
+To change IcesusUI, edit the bindings in [src/package.xml](src/package.xml) and the Lua files in [src](src/). The `src` attributes specify which files to combine and in what order. From the repository root, use Python 3.10 or later.
 
 ```sh
 python build.py
@@ -47,8 +289,8 @@ python build.py --check
 python tests/check.py
 ```
 
-The first command creates `IcesusUI.mpackage` using only Python's standard library. The second checks the archive against the source without changing it. The tests need a Lua 5.1 shared library. They look for Mudlet's Windows DLL or the system Lua 5.1 library. Alternatively, set `LUA51_LIBRARY` to its full path.
+The first command builds `IcesusUI.mpackage` using Python's standard library. The second checks that the installer matches the source without rewriting it. The third runs the offline tests. They look for Mudlet's Windows DLL or a system Lua 5.1 shared library. To choose a library explicitly, set `LUA51_LIBRARY` to its full path.
 
-Edit the bindings in [src/package.xml](src/package.xml) and the linked Lua files in [src](src/). The `src` attributes list the files to combine in execution order. The installer contains only `config.lua`, `IcesusUI.xml` and `terrain.txt`. The GitHub check verifies the committed installer and runs offline tests without installing anything in a game profile.
+The installer contains only `config.lua`, `IcesusUI.xml` and `terrain.txt`. The [GitHub check](.github/workflows/check.yml) verifies the committed installer and runs the offline tests without installing anything in a game profile.
 
-See [release notes](CHANGELOG.md) and [credits](NOTICE.md).
+[Back to top](#icesusui) · [Player guide](docs/guide.md) · [Release notes](CHANGELOG.md) · [Credits and sources](NOTICE.md)
