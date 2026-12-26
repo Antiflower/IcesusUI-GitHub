@@ -18,7 +18,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 | Save, edit or walk a route | [Run planner](#run-planner) |
 | Watch the front row or review a kill | [Party formation](#party-formation) · [Combat and effects](#combat-and-effects) |
 | Compare earned EXP with your current balance | [Experience and mastery](#experience-and-mastery) |
-| Set up F2–F12 or check movement keys | [Custom function keys](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
+| Build a custom F2–F12 bar or check movement keys | [Key editor walkthrough](#custom-function-keys) · [Skills and key bindings](#skills-and-key-bindings) |
 | Check map writes, speed or memory | [Performance](#performance) · [Backups and troubleshooting](#backups-and-troubleshooting) |
 
 ## Install
@@ -256,19 +256,49 @@ Use the number pad for movement. Hold **Ctrl** with a direction to request road 
 
 ### Custom function keys
 
-Type `fkeys` or `iui keys`, or click **Open key editor** in `iui help`. **F1** stays reserved for Momentum. Choose **Gaesati** (the default), **Scion** or **Custom**. Each layout remembers its own F2–F12 bindings. Custom starts empty, so you can build a bar from scratch.
+This walkthrough builds two shortcuts beside your EXP gauge. **F11 Modules** lists the components in IcesusUI. **F12 Status** shows your session EXP followed by your effects. Both shortcuts use local reports, so you can try them without sending anything to the game.
 
-**Try a shortcut that opens help.**
+**Click a label on the bar to edit it. Press the physical key to run it.** F1 stays reserved for Momentum. You can assign F2 through F12.
 
-1. Click **F12**. Choose **Label**, leave the prepared `fkeys label` text in place, add `Key Help` and press **Enter**.
-2. Choose **Add command**, add `iui help keys` after the prepared text and press **Enter**. This updates the preview without running anything.
-3. Click **Save**. The bar beside your EXP gauge now shows **F12 Key Help**. Press **F12** to open help.
+#### Choose your layout
 
-**Click a bar label to edit it. Press the physical key to run it.** Hover over a label to read the full action. The bar uses shorter labels when space is tight.
+1. Type `iui help` and click **Open key editor**. You can also open it directly with `fkeys` or `iui keys`.
+2. Click **Custom** at the top. The active layout appears in green. Custom starts empty and keeps its own shortcuts, so your **Gaesati** and **Scion** settings stay intact.
+3. Check that F11 and F12 say **Unassigned**. If you already use either key here or elsewhere in Mudlet, pick another free key for that example.
 
-Add one game command or Mudlet alias per step. Use **Add command** again for a sequence. A keypress runs the steps in order without waiting for replies. Check for other Mudlet bindings on the same key before using it.
+#### Give F11 a single command
 
-Use **Cancel** to discard a draft. **Clear key** removes a binding after confirmation. For a changed or cleared preset, choose **Restore default** to recover the original action. See the [key editor guide](docs/guide.md#editing-function-keys) for editing steps and saved settings.
+1. Click **F11** in the menu, then **Label**. Mudlet fills in `fkeys label` and a space. Type just `Modules` and press **Enter**.
+2. Click **Add command**. Type `iui modules` after the prepared text and press **Enter**. The complete line reads `fkeys action 1 iui modules`.
+3. Check the preview and click **Save**. You should see **F11 Modules** on the bar. Press **F11** once to see one list of included components.
+
+#### Give F12 two commands
+
+Click **F12** in the menu. Follow these rows in order, pressing **Enter** after each one. The yellow links supply the first part of the line. Type only the middle column.
+
+| Click | Type | Complete input before pressing Enter |
+| --- | --- | --- |
+| **Label** | `Status` | `fkeys label Status` |
+| **Add command** | `iui xp` | `fkeys action 1 iui xp` |
+| **Add command** again | `iui effects` | `fkeys action 2 iui effects` |
+
+Click **Save** after both commands appear in the editor. Press **F12** once. You should see one **[EXP]** report followed by one **[Effects]** report. Hover over **F12 Status** to review the sequence, even when a narrow window shortens the label.
+
+Use a separate **Add command** step for each game command or Mudlet alias. Steps run in order without waiting for replies. Putting a command separator in the input line can cause Mudlet to send the next command while you're still editing.
+
+#### Switch layouts and reload
+
+Select **Gaesati** or **Scion** in `fkeys` to switch immediately. The bar shows that layout's bindings. Select **Custom** again to bring back **F11 Modules** and **F12 Status**. The same switches work from the command line with `fkeys gaesati`, `fkeys scion` and `fkeys custom`.
+
+Leave **Custom** selected and reload the same Mudlet profile when you're ready. Both labels should return automatically. The reports stay quiet until you press a key. If a report appears twice, check the editor for a repeated step and Mudlet's key bindings for a second assignment to that key.
+
+#### Change or remove a shortcut
+
+- Click **F12 Status** on the bar or type `fkeys F12`. Choose **Edit 2** to change the second command or **Remove 2** to keep only the EXP report. Click **Save** to apply the change or **Cancel** to discard it.
+- To free a key, choose **Clear key** and then **Confirm clear**. This affects only the selected layout.
+- To recover a built-in action you changed or cleared, select its original layout and key, then choose **Restore default** and **Confirm restore**.
+
+Use the newest menu after each change. See the [key editor guide](docs/guide.md#editing-function-keys) for the complete controls and [local data and recovery](docs/guide.md#local-data-and-recovery) for the settings files to back up.
 
 <details>
 <summary>Compare the original Gaesati and Scion bindings</summary>

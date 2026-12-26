@@ -181,6 +181,45 @@ assert(#sent==2 and sent[2]=="target:rend")
 sent={}
 click("Custom")
 assert(not next(active))
+
+-- Follow the README walkthrough, then load the settings from disk again.
+click("F11")
+typeField("Label","label ","Modules")
+typeField("Add command","action 1 ","iui modules")
+click("Save")
+click("F12")
+typeField("Label","label ","Status")
+typeField("Add command","action 1 ","iui xp")
+typeField("Add command","action 2 ","iui effects")
+click("Save")
+click("Gaesati")
+assert(not active[11] and not active[12])
+click("Scion")
+assert(active[11] and not active[12])
+click("Custom")
+handlers.sysUninstallPackage(nil,"IcesusUI")
+assert(not next(active) and not next(handlers))
+startKeys()
+handlers.sysLoadEvent()
+assert(icesus_fkeys.mode=="custom" and #icesus_fkeys.entries==3)
+assert(icesus_fkeys.active[11].label=="Modules" and icesus_fkeys.active[12].label=="Status")
+assert(#sent==0,"Editing, switching or loading a layout fired a command")
+active[11]()
+assert(#sent==1 and sent[1]=="iui modules")
+for i=1,2 do
+  active[12]()
+  assert(#sent==1+2*i and sent[2*i]=="iui xp" and sent[2*i+1]=="iui effects",
+         "F12 should run each report once in order")
+end
+sent={}
+keys("")
+for _,key in ipairs({"F11","F12"}) do
+  click(key)
+  click("Clear key")
+  click("Confirm clear")
+end
+assert(not next(active))
+
 for n=2,12 do
   click("F"..n)
   typeField("Label","label ","Action "..n)
