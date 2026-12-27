@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.21.1
+
+- Fixed the session panel’s **RESET** button becoming unresponsive after Mudlet rebuilt the interface. Click **RESET**, then **CONFIRM** within five seconds to restart EXP tracking and keep recent fights. A double-click also works.
+- Net EXP and earned EXP now start fresh together after a reset or reconnect. The session clock no longer carries over from a previous connection.
+
 ## 0.21.0
 
 - The character header now uses smaller text and a 25% thinner EXP bar. With the sidebar open, chat moves up 24 pixels in both full and compact layouts, leaving more room for game text.

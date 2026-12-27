@@ -17,22 +17,23 @@ local function cancelReset()
   U.resetTimer,U.confirmUntil=nil,nil
   if U.widgets.resetXP then U.widgets.resetXP:echo("<center><b>RESET</b></center>") end
 end
+local function pressReset(event)
+  if event and event.button and event.button~="LeftButton" then return end
+  if U.confirmUntil and getEpoch()<U.confirmUntil then U.command("resetxp");return end
+  cancelReset()
+  U.confirmUntil=getEpoch()+5
+  U.widgets.resetXP:echo("<center><b>CONFIRM</b></center>")
+  U.resetTimer=tempTimer(5,function() U.resetTimer=nil;cancelReset() end)
+end
 local function resetButton()
   local b=label("resetXP")
   b:setFontSize(9)
   b:setStyleSheet("background:#203149;color:#efbc64;border:1px solid #354e69;")
   b:setToolTip("Reset session EXP and timers. Keeps recent fights. Click again within 5 seconds to confirm.")
-  b:setClickCallback(function()
-    if U.confirmUntil and getEpoch()<U.confirmUntil then U.command("resetxp");return end
-    cancelReset()
-    U.confirmUntil=getEpoch()+5
-    b:echo("<center><b>CONFIRM</b></center>")
-    U.resetTimer=tempTimer(5,function() U.resetTimer=nil;cancelReset() end)
-  end)
   cancelReset()
   return b
 end
-local function session(h)
+local function session(h,refresh)
   local column,enemy=h.right,h.enemyLabel
   local panel=U.widgets.session
   local offset=enemy.get_y()-column.get_y()+enemy.get_height()+6
@@ -40,6 +41,7 @@ local function session(h)
   local button=U.widgets.resetXP
   local showReset=S.plan and column.get_width()>=420 or false
   if panel.container~=column or U.offset~=offset or U.showReset~=showReset then
+    refresh=true
     panel.x,panel.y=6,offset
     panel.width,panel.height=showReset and "100%-88" or "100%-12","100%-"..(offset+6)
     column:add(panel)
@@ -52,7 +54,7 @@ local function session(h)
   end
   local xp=icesus.state and icesus.state.exp
   local current=xp and tonumber(xp.exp)
-  if not U.base and current and (current>0 or (tonumber(xp.tnl) or 0)>0 or (tonumber(xp.tna) or 0)>0) then
+  if not U.base and not S.disconnected and current and (current>0 or (tonumber(xp.tnl) or 0)>0 or (tonumber(xp.tna) or 0)>0) then
     U.started,U.base=os.time(),current
   end
   if column.get_height()-offset<(S.plan and 42 or 96) or column.get_width()<250 then
@@ -61,7 +63,13 @@ local function session(h)
     return
   end
   if panel.hidden then panel:show() end
-  if showReset and button.hidden then button:show() end
+  if showReset and (refresh or button.hidden) then
+    if button.hidden then button:show() end
+    -- A rebuilt HUD can keep the Geyser label but lose its native mouse binding.
+    -- Replace it after attachment, not on every XP refresh.
+    button:setClickCallback(pressReset)
+    button:setDoubleClickCallback(pressReset)
+  end
   local mins=math.floor((os.time()-(U.started or os.time()))/60)
   local net=U.base and current and string.format("%+d",current-U.base) or "pending"
   local text=string.format([[<span style="color:#efbc64;font-size:11pt"><b>SESSION</b></span><br>
@@ -150,7 +158,7 @@ local function layout()
   if U.font~=font then f:setFontSize(font) end
   U.select(U.active,fresh or U.width~=p.w or U.font~=font)
   U.width,U.font=p.w,font
-  session(h)
+  session(h,true)
 end
 local function fail(err)
   U.mode="off"
@@ -182,7 +190,6 @@ function U.command(arg)
   elseif arg=="reset" or arg=="resetxp" then
     cancelReset()
     if arg=="reset" then X.reset() else X.resetXP() end
-    U.base,U.started=nil,nil
     if arg=="reset" then U.apply()
     else
       if U.saved and icesus and icesus.hud then session(icesus.hud) end
@@ -222,6 +229,11 @@ end
 for _,event in ipairs({"sysLoadEvent","sysWindowResizeEvent","icesus.hudReady","sysInstallPackage"}) do on(event,schedule) end
 on("sysUninstallPackage",function(_,name)
   if name=="IcesusUI" then U.stop() else schedule() end
+end)
+on("sysConnectionEvent",function()
+  cancelReset()
+  X.reset()
+  schedule()
 end)
 on("sysDisconnectionEvent",function()
   FX.clear()

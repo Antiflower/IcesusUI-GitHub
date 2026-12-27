@@ -3,6 +3,9 @@ local X={earned=0,started=getEpoch(),awards=0,history={}}
 U.rewards=X
 function X.resetXP()
   X.earned,X.started,X.awards=0,getEpoch(),0
+  -- Net EXP and earned EXP must start fresh together, including on reconnect.
+  U.base,U.started=nil,nil
+  if iceWideChat then iceWideChat.base,iceWideChat.started=nil,nil end
 end
 function X.reset()
   X.resetXP()
@@ -153,4 +156,3 @@ on("gmcp.Char.ExpGain",function()
   local e=gmcp.Char.ExpGain
   if type(e)=="table" then X.gain(e.amount,getEpoch());C.draw() end
 end)
-on("sysConnectionEvent",function() X.reset() end)
