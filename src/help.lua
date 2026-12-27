@@ -1,4 +1,7 @@
 local arg = matches[2] or ""
+if arg=="update" or arg:match("^update +") or arg=="changelog" then
+  return IcesusUIUpdates.command(arg)
+end
 if arg=="keys" or arg=="fkeys" then return icesus_fkeys.command("") end
 if arg=="performance" or arg:match("^performance +") then
   return IcesusUI.performance.show(arg:sub(12))
@@ -124,6 +127,12 @@ local topics = {
     {"Scion F7–F11","Frenzy, Cursed Blood, Sacrifice, Putrefy, Bat Form.",false},
     {"Damage feedback","Pain messages add damage estimates automatically.",false},
     {"Smooth cooldowns","Cooldown bars update automatically.",false}},
+  {"Updates","Check the public version and read the release notes.",
+    {"iui update check","Look for a newer IcesusUI version now."},
+    {"iui update","Download and install a newer public version."},
+    {"iui changelog","Open the changelog on GitHub."},
+    {"iui update off","Stop automatic version checks."},
+    {"iui update on","Resume daily version checks."}},
   {"Help","Browse this command reference.",
     {"iui","Open all topics."},{"iui help","Open the index."},
     {"iui help full","List every command."},{"iui help find TEXT","Search the guide.","iui help find "},
@@ -265,6 +274,13 @@ function show(query)
             if selected then heading(t[1],"Click a command to edit it before sending.")
             else cecho("\n  "); link(t[1],t[1],t[2]); cecho("\n") end
             if t==byName["Keys and targets"] then keyLink(); echo("\n") end
+            if t==byName.Updates and IcesusUIUpdates then
+              cecho("  ")
+              cechoLink("<sky_blue>[Check for updates]<reset>",function() IcesusUIUpdates.command("update check") end,"Check without installing",true)
+              cecho("  ")
+              cechoLink("<sky_blue>[What's new]<reset>",function() IcesusUIUpdates.command("changelog") end,"Open the changelog on GitHub",true)
+              echo("\n\n")
+            end
             if t==byName.Looper or (t==byName.Skills and query=="skills") then
               looperLink()
               cecho("\n  <light_steel_blue>Use one command at a time. Stop with loopstop before switching.<reset>\n\n")

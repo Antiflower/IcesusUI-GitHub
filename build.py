@@ -1,6 +1,7 @@
 """Build or verify the installable IcesusUI package with Python 3.10+."""
 import argparse
 import hashlib
+import re
 from io import BytesIO
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -20,6 +21,9 @@ def contents():
     # Only the three named files below go into the installer.
     config = (ROOT / "config.lua").read_text(encoding="utf-8")
     require('mpackage = "IcesusUI"' in config, "Unexpected package name")
+    match = re.search(r'^version = "(\d+\.\d+\.\d+)"$', config, re.M)
+    require(match, "Expected a numeric major.minor.patch version in config.lua")
+    version = match.group(1)
     terrain = (ROOT / "assets/terrain.txt").read_bytes()
     rows = terrain.splitlines()
     require(len(rows) == 1200 and all(len(row) == 1600 for row in rows),
@@ -37,7 +41,11 @@ def contents():
             require(name in files, f"Missing or repeated source: {name}")
             path = files.pop(name)
             require(path.resolve().is_relative_to(SRC), f"Source outside src: {name}")
-            chunks.append(path.read_text(encoding="utf-8"))
+            source = path.read_text(encoding="utf-8")
+            if name == "update.lua":
+                require(source.count("@IUI_VERSION@") == 1, "Missing updater version marker")
+                source = source.replace("@IUI_VERSION@", version)
+            chunks.append(source)
         node.text = "\n".join(chunks)
     require(not files, f"Unreferenced Lua files: {list(files)}")
     xml = b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE MudletPackage>\n'

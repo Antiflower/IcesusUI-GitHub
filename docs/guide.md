@@ -83,5 +83,9 @@ The installer contains the public terrain grid. Your visits, destinations and sa
 | `IcesusGoto.*.lua`, `IcesusUI-entrances.tsv` | Mapper preferences, nicknames, custom exits, dangers and entrances |
 | `mastery_changes_history.lua` | Mastery history |
 | `icesus-fkeys.txt`, `icesus-fkeys.txt.bak` | Active layout, custom labels and commands, and the previous saved version |
+| `IcesusUI-updates.txt` | Daily check preference, last successful check time and latest known version |
+| `IcesusUI-updates/backup-VERSION/IcesusUI.mpackage` | Recovery installer for the version you were running before an update |
+
+See [Updates](../README.md#updates) for the clickable notice and commands. If automatic recovery fails, use the path Mudlet prints to find the previous installer. In Package Manager, remove any incomplete **IcesusUI** entry, install that recovery file and reopen the profile. Leave the official **Icesus** package installed.
 
 For a consistent backup, close the profile and copy the whole profile folder. Restore the map and database from the same backup. The core alone does not read the extra SQLite records. To hide the layout temporarily, use `iui off` instead of uninstalling. For a full rollback, return to the profile backup from before installation. Keep newer backups too if you have explored since then.

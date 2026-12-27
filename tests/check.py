@@ -43,6 +43,11 @@ def main():
     assert len(doc.findall(".//Alias[name='Icesus run commands']")) == 1
     assert len(doc.findall(".//Alias[name='IcesusUI.Alias']")) == 1
     shortcut, = doc.findall(".//Alias[name='Icesus loop shortcuts']")
+    updater, = doc.findall(".//Script[name='IcesusUI updater']")
+    assert updater.get("isActive") == "yes"
+    iui = doc.findtext(".//Alias[name='IcesusUI.Alias']/regex")
+    for command in ("update", "update check", "update on", "update off", "changelog", "help updates"):
+        assert [a for a in aliases if re.fullmatch(a, "iui " + command)] == [iui]
     assert shortcut.get("isActive") == "yes" and not shortcut.findtext("command")
     for example in ("loops", "loops rush", "loops add rush use shield rush"):
         assert [pattern for pattern in aliases if re.fullmatch(pattern, example)] == [shortcut.findtext("regex")]
@@ -85,10 +90,12 @@ def main():
             run(name, f"function {fn}()\n{code}\nend")
         with TemporaryDirectory() as temp:
             run("temp path", f"keyHome=[[{Path(temp).as_posix()}]]")
+            run("updater", "function startUpdater()\n" + updater.findtext("script") + "\nend")
+            run("updates", (ROOT / "tests/update.lua").read_text(encoding="utf-8"))
             run("smoke", (ROOT / "tests/smoke.lua").read_text(encoding="utf-8"))
     finally:
         lua.lua_close(state)
-    print("Passed help, planner, mastery, function key and single-command looper tests.")
+    print("Passed updater, help, planner, mastery, function key and single-command looper tests.")
 
 
 if __name__ == "__main__":

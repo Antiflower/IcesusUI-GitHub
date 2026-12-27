@@ -51,7 +51,8 @@ function aoo.use()
 end
 
 -- Keep the globals fresh whenever Char.Status arrives over GMCP.
-registerAnonymousEventHandler("gmcp.Char.Status", "aoo.update")
+if aoo.handler then killAnonymousEventHandler(aoo.handler) end
+aoo.handler = registerAnonymousEventHandler("gmcp.Char.Status", "aoo.update")
 
 -- Prime once on (re)load in case Status already arrived.
 aoo.update()

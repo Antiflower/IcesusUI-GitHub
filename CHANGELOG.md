@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.22.0
+
+- IcesusUI checks GitHub daily. When a newer public version is available, click **What's new** to read these notes or **iui update** to download and install it. Checking alone never installs anything.
+- Open `iui help updates` for clickable controls. Use `iui update check` to check now, `iui changelog` to read the notes and `iui update off` or `iui update on` to control daily checks.
+- The updater saves a recovery copy before replacement and tries to restore it if installation fails. It waits for you to finish combat, travel and skill loops before you can install.
+- **Upgrading from 0.21.1 or earlier?** Follow the [one-time installation steps](README.md#updates) to get the updater.
+
 ## 0.21.1
 
 - Fixed the session panel’s **RESET** button becoming unresponsive after Mudlet rebuilt the interface. Click **RESET**, then **CONFIRM** within five seconds to restart EXP tracking and keep recent fights. A double-click also works.

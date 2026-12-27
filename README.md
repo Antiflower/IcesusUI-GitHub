@@ -12,6 +12,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 
 | What would you like to do? | Start here |
 | --- | --- |
+| Check for updates or see what's new | [Updates](#updates) · [Changelog](CHANGELOG.md) |
 | Find a command or make more room for game text | [Clickable help](#clickable-help) · [Layout and chat](#layout-and-chat) |
 | Read the map or check your progress | [Map and exploration](#map-and-exploration) · [Grey and coloured terrain](#grey-and-coloured-terrain) |
 | Preview a route or solve a paper map | [Travel and treasure](#travel-and-treasure) |
@@ -34,6 +35,29 @@ One installer brings together 14 components. The **official Icesus package** sup
 You only need the `.mpackage` file to install IcesusUI. The [build instructions](#build-and-test) are for people changing the source code.
 
 This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses the `lsqlite3` and `yajl` libraries included in that installation. Offline tests covered the Icesus 1.0.23 mapper. A full live session with this public build on a fresh profile still needs verification.
+
+## Updates
+
+**Coming from 0.21.1 or earlier?** You need one manual upgrade to get the updater. Back up your profile, stop any travel or skill loop and remove the old **IcesusUI** in Mudlet's Package Manager. Leave the official **Icesus** package installed. [Download the current installer](IcesusUI.mpackage?raw=true), install it through Package Manager and reopen the profile. Type `iui update check` to verify the installed version.
+
+Starting with 0.22.0, IcesusUI checks this GitHub repository once a day while the profile is open. If you're behind, you'll see a line like this in Mudlet. These version numbers are examples.
+
+> [iui] IcesusUI 0.23.0 is out (you have 0.22.0): **iui update** installs it. **What's new**
+
+- Click **What's new** to read the [changelog](CHANGELOG.md) in your browser. This leaves your installation alone.
+- Click **iui update** in the notice to download and install the newer version. Finish combat, travel and any skill loop first. If another release appeared since the notice, check the new version number and click again.
+
+Open `iui help updates` for **Check for updates** and **What's new**. The yellow examples in help fill your command line. The yellow **iui update** link in the notice starts the update directly.
+
+| Command | What it does |
+| --- | --- |
+| `iui update check` | Check GitHub now without installing anything. |
+| `iui update` | Check for a newer public version and install it if available. |
+| `iui changelog` | Open the release notes on GitHub. |
+| `iui update off` | Turn off daily checks for this profile. Manual checks still work. |
+| `iui update on` | Resume daily checks. |
+
+Before replacing IcesusUI, the updater checks the download, saves your profile and makes a [recovery copy](docs/guide.md#local-data-and-recovery). It tries to restore that copy if installation fails. Saved runs, key settings, looper shortcuts and map data live outside the package folder. An update replaces the packaged scripts, so keep a separate backup of any edits you made directly to them.
 
 ## Clickable help
 
@@ -497,5 +521,7 @@ python tests/check.py
 The first command builds `IcesusUI.mpackage` using Python's standard library. The second checks that the installer matches the source without rewriting it. The third runs the offline tests. They look for Mudlet's Windows DLL or a system Lua 5.1 shared library. To choose a library explicitly, set `LUA51_LIBRARY` to its full path.
 
 The installer contains only `config.lua`, `IcesusUI.xml` and `terrain.txt`. The [GitHub check](.github/workflows/check.yml) verifies the committed installer and runs the offline tests without installing anything in a game profile.
+
+To publish an update, increase the three-part version in `config.lua`, add release notes to `CHANGELOG.md` and run the commands above. Push those files, the source changes and the rebuilt `IcesusUI.mpackage` to `main` together. The updater reads the published version from `config.lua`. A documentation-only push with the same version won't trigger an update notice.
 
 [Back to top](#icesusui) · [Player guide](docs/guide.md) · [Release notes](CHANGELOG.md) · [Credits and sources](NOTICE.md)

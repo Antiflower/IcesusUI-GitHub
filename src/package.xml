@@ -1148,7 +1148,7 @@ skill_loop_start(cmd, false)</script>
           <script src="help.lua" />
           <command />
           <packageName />
-          <regex>^iui(?: +((?:help|performance)(?: +.*)?|[a-z]+))? *$</regex>
+          <regex>^iui(?: +((?:help|performance|update)(?: +.*)?|[a-z]+))? *$</regex>
         </Alias>
       </AliasGroup>
     </AliasGroup>
@@ -1391,6 +1391,12 @@ skill_loop_start(cmd, false)</script>
           <name>IcesusUI.Script</name>
           <packageName />
           <script src="ui/chat.lua ui/performance.lua ui/mapper.lua ui/atlas.lua ui/exits.lua ui/entrances.lua ui/routes.lua ui/treasure.lua ui/passages.lua ui/encounter.lua ui/rewards.lua ui/effects.lua ui/sidebar.lua ui/layout.lua ui/live-map.lua ui/reload.lua" />
+          <eventHandlerList />
+        </Script>
+        <Script isActive="yes" isFolder="no">
+          <name>IcesusUI updater</name>
+          <packageName />
+          <script src="update.lua" />
           <eventHandlerList />
         </Script>
       </ScriptGroup>
