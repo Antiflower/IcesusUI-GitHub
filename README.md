@@ -32,7 +32,7 @@ One installer brings together 14 components. The **official Icesus package** sup
 5. In Mudlet, choose **Toolbox → Package Manager → Install** and select the downloaded file. Reopen the profile, connect and log in.
 6. Type `iui help` in the game command line. You should see one clickable index. Type `iui modules` to see the 14 bundled components.
 
-You only need the `.mpackage` file to install IcesusUI. The [build instructions](#build-and-test) are for people changing the source code.
+**Players don't need Python or Git.** The `IcesusUI.mpackage` file is ready to install in Mudlet. You can skip the [build and test instructions](#build-and-test-developers-only).
 
 This build was developed with **Mudlet 5.1.2 on Windows**. The live mapper uses the `lsqlite3` and `yajl` libraries included in that installation. Offline tests covered the Icesus 1.0.23 mapper. A full live session with this public build on a fresh profile still needs verification.
 
@@ -508,7 +508,9 @@ For a backup, check `iui performance db` for pending writes, then close the prof
 | A planner link has expired | Type `irun` for a fresh menu and check the selected stop. |
 | Map writes stay pending | Keep the profile open. Check `iui performance db` for storage errors and make sure Mudlet can write to the profile folder. |
 
-## Build and test
+## Build and test (developers only)
+
+**Installing IcesusUI to play?** Follow the [installation steps](#install) and skip the commands below.
 
 To change IcesusUI, edit the bindings in [src/package.xml](src/package.xml) and the Lua files in [src](src/). The `src` attributes specify which files to combine and in what order. From the repository root, use Python 3.10 or later.
 
